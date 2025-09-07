@@ -1,9 +1,10 @@
 /**
  * TDS Training Portal Navigation Module
- * Version 2.2 - With Simplified Active State Correction
+ * Version 2.4 - Simplified Nav
  * This script generates the main header and navigation menus.
  * It now uses a more reliable method to determine the active page,
  * ensuring correct menu expansion and link highlighting from any subdirectory.
+ * Dropdown triggers are now non-linking spans to support touch devices.
  */
 class MainHeader extends HTMLElement {
     connectedCallback() {
@@ -54,7 +55,7 @@ class MainHeader extends HTMLElement {
                     { href: 'sales/sales_techniques.html', text: 'The TDS Sales Process' },
                     { href: 'sales/sales_nepq_framework.html', text: 'The NEPQ Framework' },
                     { href: 'sales/sales_objection_handling.html', text: 'Diffusing Objections' },
-                    { href: 'sales/sales_scripts.html', text: 'Sales Scripts Overview' },                    
+                    { href: 'sales/sales_scripts.html', text: 'Sales Scripts Overview' },
                 ],
                 "Execution Playbooks": [
                     { href: 'sales/scripts/scripts_tint.html', text: 'Tint Sales Playbook' },
@@ -80,9 +81,7 @@ class MainHeader extends HTMLElement {
         const isRootActive = currentPath === '/' || currentPath.endsWith('/index.html');
 
         const createSlideOutNav = () => {
-            let html = `<div class="mb-4">
-                <a href="${pathPrefix}index.html" class="block p-3 rounded-md text-lg font-semibold ${isRootActive ? 'bg-amber-500 text-gray-900' : 'text-white hover:bg-gray-700'}">Portal Home</a>
-            </div>`;
+            let html = ``; // Removed the Portal Home link from here
 
             for (const portal in allLinks) {
                 const portalData = allLinks[portal];
@@ -144,13 +143,12 @@ class MainHeader extends HTMLElement {
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
                     </button>
                      <nav class="hidden md:flex items-center space-x-6">
-                        <a href="${pathPrefix}index.html" class="nav-link ${isRootActive ? 'active' : ''}">Portal Home</a>
                         <div class="relative has-dropdown">
-                            <a href="${pathPrefix}shop/shop_index.html" class="nav-link ${isShopPage ? 'active' : ''}">Technician Portal</a>
+                            <span class="nav-link ${isShopPage ? 'active' : ''}" style="cursor: default;">Technician Portal</span>
                             ${createDesktopDropdown("Technician Portal")}
                         </div>
                         <div class="relative has-dropdown">
-                             <a href="${pathPrefix}sales/sales_index.html" class="nav-link ${isSalesPage ? 'active' : ''}">Sales Portal</a>
+                             <span class="nav-link ${isSalesPage ? 'active' : ''}" style="cursor: default;">Sales Portal</span>
                             ${createDesktopDropdown("Sales Portal", "right-0")}
                         </div>
                     </nav>
