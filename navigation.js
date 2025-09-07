@@ -1,10 +1,9 @@
 /**
  * TDS Training Portal Navigation Module
- * Version 2.4 - Simplified Nav
+ * Version 3.0 - Tablet/Desktop Click-to-Toggle Overhaul
  * This script generates the main header and navigation menus.
- * It now uses a more reliable method to determine the active page,
- * ensuring correct menu expansion and link highlighting from any subdirectory.
- * Dropdown triggers are now non-linking spans to support touch devices.
+ * Dropdown menus are now controlled by JavaScript click events for a
+ * consistent experience on both desktop (click) and tablet (tap) devices.
  */
 class MainHeader extends HTMLElement {
     connectedCallback() {
@@ -81,7 +80,7 @@ class MainHeader extends HTMLElement {
         const isRootActive = currentPath === '/' || currentPath.endsWith('/index.html');
 
         const createSlideOutNav = () => {
-            let html = ``; // Removed the Portal Home link from here
+            let html = ``; 
 
             for (const portal in allLinks) {
                 const portalData = allLinks[portal];
@@ -108,7 +107,6 @@ class MainHeader extends HTMLElement {
             return html;
         };
 
-        // Pass an optional alignment class
         const createDesktopDropdown = (portalName, alignment = 'left-0') => {
             const portalData = allLinks[portalName];
             let html = `<div class="dropdown-menu absolute hidden ${alignment} bg-gray-800 text-white rounded-md shadow-lg py-2 w-64 z-20">`;
@@ -130,8 +128,10 @@ class MainHeader extends HTMLElement {
             <style>
                 .slide-out-menu { transition: transform 0.3s ease-in-out; }
                 .menu-overlay { transition: opacity 0.3s ease-in-out; }
-                .has-dropdown:hover .dropdown-menu { display: block; }
-                .nav-link { transition: all 0.2s ease; padding-bottom: 4px; border-bottom: 2px solid transparent; }
+                /* Hide menu by default, show with JS */
+                .dropdown-menu { display: none; }
+                .dropdown-menu.show { display: block; }
+                .nav-link { transition: all 0.2s ease; padding-bottom: 4px; border-bottom: 2px solid transparent; cursor: pointer; }
                 .nav-link:hover { color: #FBBF24; border-bottom-color: #FBBF24; }
                 .nav-link.active { color: #F59E0B; font-weight: 600; border-bottom-color: #F59E0B; }
                 .accordion-content { transition: max-height 0.3s ease-in-out; }
@@ -144,11 +144,11 @@ class MainHeader extends HTMLElement {
                     </button>
                      <nav class="hidden md:flex items-center space-x-6">
                         <div class="relative has-dropdown">
-                            <span class="nav-link ${isShopPage ? 'active' : ''}" style="cursor: default;">Technician Portal</span>
+                            <span class="nav-link ${isShopPage ? 'active' : ''}">Technician Portal</span>
                             ${createDesktopDropdown("Technician Portal")}
                         </div>
                         <div class="relative has-dropdown">
-                             <span class="nav-link ${isSalesPage ? 'active' : ''}" style="cursor: default;">Sales Portal</span>
+                             <span class="nav-link ${isSalesPage ? 'active' : ''}">Sales Portal</span>
                             ${createDesktopDropdown("Sales Portal", "right-0")}
                         </div>
                     </nav>
@@ -171,6 +171,7 @@ class MainHeader extends HTMLElement {
     }
 
     addEventListeners() {
+        // --- Mobile Menu Logic ---
         const menuButton = this.querySelector('#mobile-menu-button');
         const closeMenuButton = this.querySelector('#close-menu-button');
         const slideOutMenu = this.querySelector('#slide-out-menu');
@@ -195,7 +196,7 @@ class MainHeader extends HTMLElement {
             menuOverlay.addEventListener('click', toggleMenu);
         }
         
-        // Accordion functionality
+        // --- Mobile Accordion Functionality ---
         this.querySelectorAll('.accordion-toggle').forEach(button => {
             button.addEventListener('click', () => {
                 const content = button.nextElementSibling;
@@ -205,15 +206,36 @@ class MainHeader extends HTMLElement {
                     content.style.maxHeight = '0px';
                     icon.classList.remove('rotate-180');
                 } else {
-                    // Temporarily set to auto to get the full height, then set it
-                    content.style.maxHeight = 'auto';
-                    const fullHeight = content.scrollHeight + 'px';
-                    content.style.maxHeight = '0px'; // Reset for transition
-                    setTimeout(() => {
-                        content.style.maxHeight = fullHeight;
-                        icon.classList.add('rotate-180');
-                    }, 10);
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.classList.add('rotate-180');
                 }
+            });
+        });
+
+        // --- NEW DESKTOP/TABLET CLICK-TO-TOGGLE DROPDOWN LOGIC ---
+        const dropdownTriggers = this.querySelectorAll('.has-dropdown > .nav-link');
+
+        dropdownTriggers.forEach(trigger => {
+            trigger.addEventListener('click', (event) => {
+                event.stopPropagation(); // Prevents the window click listener from firing
+                const menu = trigger.nextElementSibling;
+                
+                // Close any other open menus
+                document.querySelectorAll('.dropdown-menu.show').forEach(openMenu => {
+                    if (openMenu !== menu) {
+                        openMenu.classList.remove('show');
+                    }
+                });
+                
+                // Toggle the clicked menu
+                menu.classList.toggle('show');
+            });
+        });
+
+        // Add a listener to the whole window to close menus when clicking elsewhere
+        window.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown-menu.show').forEach(openMenu => {
+                openMenu.classList.remove('show');
             });
         });
     }
