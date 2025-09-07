@@ -24,7 +24,7 @@
         let inactivityTimer;
 
         // Set the timeout duration in milliseconds. 15 minutes = 15 * 60 * 1000
-        const timeoutDuration = 15 * 60 * 1000;
+        const timeoutDuration = 30 * 60 * 1000;
 
         // Function to log the user out
         const logout = () => {
