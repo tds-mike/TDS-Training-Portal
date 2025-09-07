@@ -136,7 +136,7 @@ class MainHeader extends HTMLElement {
                 .nav-link.active { color: #F59E0B; font-weight: 600; border-bottom-color: #F59E0B; }
                 .accordion-content { transition: max-height 0.3s ease-in-out; }
             </style>
-            <header class="bg-gray-900 text-white sticky top-0 z-50 shadow-md">
+            <header class="bg-gray-800 text-white sticky top-0 z-50 shadow-md">
                 <div class="container mx-auto px-6 py-4 flex justify-between items-center">
                     <a href="${pathPrefix}index.html" class="text-3xl font-bold"><span class="text-amber-400">TDS</span> Training Portal</a>
                     <button id="mobile-menu-button" class="md:hidden focus:outline-none z-50">
@@ -156,7 +156,7 @@ class MainHeader extends HTMLElement {
             </header>
             
             <div id="menu-overlay" class="menu-overlay fixed inset-0 bg-black bg-opacity-50 z-40 hidden opacity-0"></div>
-            <div id="slide-out-menu" class="slide-out-menu fixed top-0 left-0 h-full w-80 bg-gray-800 shadow-xl z-50 transform -translate-x-full p-6 overflow-y-auto">
+            <div id="slide-out-menu" class="slide-out-menu fixed top-0 left-0 h-full w-80 bg-gray-900 shadow-xl z-50 transform -translate-x-full p-6 overflow-y-auto">
                 <div class="flex justify-between items-center mb-8">
                     <h2 class="text-2xl font-bold text-white">Training Menu</h2>
                     <button id="close-menu-button" class="text-gray-400 hover:text-white">
@@ -242,4 +242,5 @@ class MainHeader extends HTMLElement {
 }
 
 customElements.define('main-header', MainHeader);
+
 
