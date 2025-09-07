@@ -9,7 +9,7 @@ class MainHeader extends HTMLElement {
         // --- ROBUST PATH CORRECTION ---
         // Using a hardcoded root path is the most reliable method for GitHub Pages.
         // This ensures all links are built from the project's root directory.
-        const pathPrefix = '/TDS-Training-Portal/';
+        // const pathPrefix = '/TDS-Training-Portal/';
         // --- END ROBUST PATH CORRECTION ---
 
         const currentPath = window.location.pathname;
