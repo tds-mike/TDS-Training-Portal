@@ -1,12 +1,13 @@
 /**
  * TDS Training Portal Navigation Module
- * Version 3.0 - Root-Relative Pathing
+ * Version 2.2 - With Simplified Active State Correction
  * This script generates the main header and navigation menus.
- * It now uses a hardcoded root-relative path for maximum reliability on GitHub Pages.
+ * It now uses a more reliable method to determine the active page,
+ * ensuring correct menu expansion and link highlighting from any subdirectory.
  */
 class MainHeader extends HTMLElement {
     connectedCallback() {
-        // --- PATH CORRECTION for Netlify Root Deployment ---
+        // --- PATH CORRECTION for Netlify ---
         const pathPrefix = '/';
         // --- END PATH CORRECTION ---
 
@@ -53,8 +54,7 @@ class MainHeader extends HTMLElement {
                     { href: 'sales/sales_techniques.html', text: 'The TDS Sales Process' },
                     { href: 'sales/sales_nepq_framework.html', text: 'The NEPQ Framework' },
                     { href: 'sales/sales_objection_handling.html', text: 'Diffusing Objections' },
-                    { href: 'sales/sales_scripts.html', text: 'Sales Scripts Overview' },
-
+                    { href: 'sales/sales_scripts.html', text: 'Sales Scripts Overview' },                    
                 ],
                 "Execution Playbooks": [
                     { href: 'sales/scripts/scripts_tint.html', text: 'Tint Sales Playbook' },
@@ -74,12 +74,10 @@ class MainHeader extends HTMLElement {
             }
         };
 
-        // Checks if the browser's current path ends with the given root-relative href.
         const isActive = (rootRelativeHref) => {
-            // We now check if the current path contains the href, which is more reliable with root-relative paths.
-            return currentPath.includes(rootRelativeHref);
+            return currentPath.endsWith(rootRelativeHref);
         };
-        const isRootActive = currentPath.endsWith(pathPrefix) || currentPath.endsWith('index.html');
+        const isRootActive = currentPath === '/' || currentPath.endsWith('/index.html');
 
         const createSlideOutNav = () => {
             let html = `<div class="mb-4">
@@ -88,7 +86,7 @@ class MainHeader extends HTMLElement {
 
             for (const portal in allLinks) {
                 const portalData = allLinks[portal];
-                const isCurrentPortal = Object.values(portalData).flat().some(link => isActive(link.href));
+                const isCurrentPortal = Object.values(portalData).flat().some(link => isActive(pathPrefix + link.href));
 
                 html += `<div class="mb-2">`;
                 html += `<button class="accordion-toggle w-full text-left p-3 rounded-md text-lg font-semibold flex justify-between items-center ${isCurrentPortal ? 'bg-gray-700' : ''} text-white hover:bg-gray-600">
@@ -101,7 +99,7 @@ class MainHeader extends HTMLElement {
                     html += `<h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mt-4">${category}</h3>`;
                     html += '<div class="mt-2 space-y-1">';
                     portalData[category].forEach(link => {
-                        const activeClass = isActive(link.href) ? 'bg-amber-500 text-gray-900' : 'text-white hover:bg-gray-700';
+                        const activeClass = isActive(pathPrefix + link.href) ? 'bg-amber-500 text-gray-900' : 'text-white hover:bg-gray-700';
                         html += `<a href="${pathPrefix}${link.href}" class="block p-2 rounded-md text-base font-medium ${activeClass}">${link.text}</a>`;
                     });
                     html += `</div>`;
@@ -111,13 +109,14 @@ class MainHeader extends HTMLElement {
             return html;
         };
 
-        const createDesktopDropdown = (portalName) => {
+        // Pass an optional alignment class
+        const createDesktopDropdown = (portalName, alignment = 'left-0') => {
             const portalData = allLinks[portalName];
-            let html = `<div class="dropdown-menu absolute hidden bg-gray-800 text-white rounded-md shadow-lg py-2 w-64 z-20">`;
+            let html = `<div class="dropdown-menu absolute hidden ${alignment} bg-gray-800 text-white rounded-md shadow-lg py-2 w-64 z-20">`;
             for (const category in portalData) {
                 html += `<h3 class="px-4 pt-3 pb-1 text-xs font-semibold text-gray-400 uppercase tracking-wider">${category}</h3>`;
                 portalData[category].forEach(link => {
-                    const activeClass = isActive(link.href) ? 'bg-amber-500 text-gray-900' : 'hover:bg-gray-700';
+                    const activeClass = isActive(pathPrefix + link.href) ? 'bg-amber-500 text-gray-900' : 'hover:bg-gray-700';
                     html += `<a href="${pathPrefix}${link.href}" class="block px-4 py-2 text-sm ${activeClass}">${link.text}</a>`;
                 });
             }
@@ -125,8 +124,8 @@ class MainHeader extends HTMLElement {
             return html;
         };
         
-        const isShopPage = Object.values(allLinks["Technician Portal"]).flat().some(link => isActive(link.href));
-        const isSalesPage = Object.values(allLinks["Sales Portal"]).flat().some(link => isActive(link.href));
+        const isShopPage = Object.values(allLinks["Technician Portal"]).flat().some(link => isActive(pathPrefix + link.href));
+        const isSalesPage = Object.values(allLinks["Sales Portal"]).flat().some(link => isActive(pathPrefix + link.href));
 
         this.innerHTML = `
             <style>
@@ -152,7 +151,7 @@ class MainHeader extends HTMLElement {
                         </div>
                         <div class="relative has-dropdown">
                              <a href="${pathPrefix}sales/sales_index.html" class="nav-link ${isSalesPage ? 'active' : ''}">Sales Portal</a>
-                            ${createDesktopDropdown("Sales Portal")}
+                            ${createDesktopDropdown("Sales Portal", "right-0")}
                         </div>
                     </nav>
                 </div>
@@ -208,8 +207,14 @@ class MainHeader extends HTMLElement {
                     content.style.maxHeight = '0px';
                     icon.classList.remove('rotate-180');
                 } else {
-                    content.style.maxHeight = content.scrollHeight + 'px';
-                    icon.classList.add('rotate-180');
+                    // Temporarily set to auto to get the full height, then set it
+                    content.style.maxHeight = 'auto';
+                    const fullHeight = content.scrollHeight + 'px';
+                    content.style.maxHeight = '0px'; // Reset for transition
+                    setTimeout(() => {
+                        content.style.maxHeight = fullHeight;
+                        icon.classList.add('rotate-180');
+                    }, 10);
                 }
             });
         });
@@ -217,5 +222,4 @@ class MainHeader extends HTMLElement {
 }
 
 customElements.define('main-header', MainHeader);
-
 
