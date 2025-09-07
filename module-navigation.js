@@ -1,11 +1,14 @@
 /**
  * TDS Training Portal Module Navigation
- * Version 2.0 - Root-Relative Pathing
+ *
  * This script adds a sticky bottom navigation bar with a progress bar,
  * next/previous module buttons, and estimated completion time.
- * It now uses a hardcoded root-relative path for reliability.
  */
 document.addEventListener('DOMContentLoaded', () => {
+    // --- PATH CORRECTION for Netlify Root Deployment ---
+    const pathPrefix = '/';
+    // --- END PATH CORRECTION ---
+
     // Define the module structure for both portals
     const portals = {
         technician: [
@@ -69,13 +72,13 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <div class="flex justify-between items-center text-sm">
                 <div class="w-1/3 text-left">
-                    ${prevModule ? `<a href="${rootPath}${prevModule.url}" class="hover:text-amber-400 transition-colors">&larr; Previous: ${prevModule.title}</a>` : ''}
+                    ${prevModule ? `<a href="${pathPrefix}${prevModule.url}" class="hover:text-amber-400 transition-colors">&larr; Previous: ${prevModule.title}</a>` : ''}
                 </div>
                 <div class="w-1/3 text-center text-gray-400">
                     Module ${currentIndex + 1} of ${currentPortalModules.length}
                 </div>
                 <div class="w-1/3 text-right">
-                    ${nextModule ? `<a href="${rootPath}${nextModule.url}" class="hover:text-amber-400 transition-colors">Next: ${nextModule.title} &rarr;</a>` : ''}
+                    ${nextModule ? `<a href="${pathPrefix}${nextModule.url}" class="hover:text-amber-400 transition-colors">Next: ${nextModule.title} &rarr;</a>` : ''}
                 </div>
             </div>
         </div>
@@ -96,3 +99,4 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(setPadding, 100);
     window.addEventListener('resize', setPadding);
 });
+

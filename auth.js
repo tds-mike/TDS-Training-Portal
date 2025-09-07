@@ -1,17 +1,21 @@
 /**
  * TDS Training Portal Authentication
- * Version 2.0 - Root-Relative Pathing
+ *
  * This script checks if the user is logged in before showing page content.
- * If not logged in, it redirects to the main index page using a reliable root-relative path.
+ * If not logged in, it redirects to the main index page.
+ * It also includes an automatic logout timer for inactivity.
  */
 (function() {
+    // --- PATH CORRECTION for Netlify Root Deployment ---
+    const pathPrefix = '/';
+    // --- END PATH CORRECTION ---
+
     const isLoggedIn = sessionStorage.getItem('isLoggedIn');
-    const rootPath = '/TDS-Training-Portal/';
-    const onIndexPage = window.location.pathname === rootPath || window.location.pathname.endsWith('/index.html');
+    const onIndexPage = window.location.pathname.endsWith('index.html') || window.location.pathname === '/' || window.location.pathname.endsWith(pathPrefix);
 
     // If not logged in and not on the login page, redirect.
     if (!isLoggedIn && !onIndexPage) {
-        window.location.href = `${rootPath}index.html`;
+        window.location.href = `${pathPrefix}index.html`;
     }
 
     // --- Automatic Logout Timer ---
@@ -26,8 +30,7 @@
         const logout = () => {
             sessionStorage.removeItem('isLoggedIn');
             alert("You have been automatically logged out due to inactivity.");
-            // Use the hardcoded root path for the logout redirect.
-            window.location.href = `${rootPath}index.html`;
+            window.location.href = `${pathPrefix}index.html`;
         };
 
         // Function to reset the timer
@@ -45,4 +48,5 @@
         window.addEventListener('touchstart', resetTimer);
     }
 })();
+
 

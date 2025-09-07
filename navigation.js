@@ -6,11 +6,9 @@
  */
 class MainHeader extends HTMLElement {
     connectedCallback() {
-        // --- ROBUST PATH CORRECTION ---
-        // Using a hardcoded root path is the most reliable method for GitHub Pages.
-        // This ensures all links are built from the project's root directory.
-        // const pathPrefix = '/TDS-Training-Portal/';
-        // --- END ROBUST PATH CORRECTION ---
+        // --- PATH CORRECTION for Netlify Root Deployment ---
+        const pathPrefix = '/';
+        // --- END PATH CORRECTION ---
 
         const currentPath = window.location.pathname;
 
@@ -54,8 +52,9 @@ class MainHeader extends HTMLElement {
                 "Sales Methodology": [
                     { href: 'sales/sales_techniques.html', text: 'The TDS Sales Process' },
                     { href: 'sales/sales_nepq_framework.html', text: 'The NEPQ Framework' },
-                    { href: 'sales/sales_scripts.html', text: 'Sales Scripts Overview' },
                     { href: 'sales/sales_objection_handling.html', text: 'Diffusing Objections' },
+                    { href: 'sales/sales_scripts.html', text: 'Sales Scripts Overview' },
+
                 ],
                 "Execution Playbooks": [
                     { href: 'sales/scripts/scripts_tint.html', text: 'Tint Sales Playbook' },
@@ -218,4 +217,5 @@ class MainHeader extends HTMLElement {
 }
 
 customElements.define('main-header', MainHeader);
+
 
