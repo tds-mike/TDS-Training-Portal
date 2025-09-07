@@ -1,23 +1,29 @@
 {
   "name": "TDS Training Portal",
   "short_name": "TDS Portal",
+  "description": "The official training portal for The Detail Shop.",
   "start_url": "/index.html",
   "display": "standalone",
-  "background_color": "#f3f4f6",
+  "background_color": "#ffffff",
   "theme_color": "#111827",
-  "description": "The official training and development portal for The Detail Shop.",
+  "orientation": "portrait-primary",
   "icons": [
     {
       "src": "/icons/icon-192x192.png",
-      "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "sizes": "192x192"
     },
     {
       "src": "/icons/icon-512x512.png",
-      "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "sizes": "512x512"
+    },
+    {
+      "src": "/icons/favicon.ico",
+      "type": "image/x-icon",
+      "sizes": "48x48"
     }
-  ]
+  ],
+  "prefer_related_applications": false
 }
+
