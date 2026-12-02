@@ -1,13 +1,30 @@
 /**
- * TDS Training Portal - Shared Quiz Engine
+ * TDS Training Portal - Shared Quiz & Final Exam Hub Engine
  *
- * Powers both shop/shop_quiz.html and sales/sales_quiz.html with:
- * - Unbiased Fisher-Yates shuffling
- * - Saved Best Scores & Passed badges on category cards (via TDSProgress)
- * - Missed Questions Review panel on completion
- * - Printable Training Completion Certificate for management sign-off
+ * Powers /shop/shop_quiz.html and /sales/sales_quiz.html using window.TDS_QUIZ_DATA:
+ * - Renders a live "Module Readiness" progress tracker (X of 10 module quizzes passed)
+ * - Renders all 10 individual module quizzes + the 25-question Comprehensive Final Exam
+ * - Unbiased Fisher-Yates shuffling for questions & answer choices
+ * - Syncs best scores & auto-completes modules in TDSProgress
+ * - Missed Questions Review, Printable Certificate, and Netlify Forms submission (quiz-results)
  */
-window.initTDSQuiz = function initTDSQuiz({ portal, portalLabel, accentClass, allQuestions }) {
+window.initTDSQuizHub = function initTDSQuizHub(portalKey) {
+    const portalData = window.TDS_QUIZ_DATA && window.TDS_QUIZ_DATA[portalKey];
+    if (!portalData) return;
+
+    const portal = portalKey;
+    const portalLabel = portalData.portalLabel;
+    const accentClass = portalData.accentBg;
+    const modules = portalData.modules;
+
+    // Build lookup map by module id
+    const allQuestions = {};
+    const moduleById = {};
+    modules.forEach(m => {
+        allQuestions[m.id] = m.questions;
+        moduleById[m.id] = m;
+    });
+
     const categorySelection = document.getElementById('category-selection');
     const quizContainer = document.getElementById('quiz-container');
     const resultsContainer = document.getElementById('results-container');
@@ -33,33 +50,81 @@ window.initTDSQuiz = function initTDSQuiz({ portal, portalLabel, accentClass, al
         }[c]));
     }
 
-    function renderCategoryBadges() {
+    function renderHub() {
         const scores = window.TDSProgress ? window.TDSProgress.getQuizScores(portal) : {};
-        document.querySelectorAll('.quiz-category-btn').forEach(button => {
-            const cat = button.dataset.category;
-            const record = scores[cat];
-            let badge = button.querySelector('.tds-quiz-badge');
-            if (!record) {
-                if (badge) badge.remove();
-                return;
-            }
-            if (!badge) {
-                badge = document.createElement('div');
-                badge.className = 'tds-quiz-badge mt-3 flex items-center gap-2 text-xs font-bold';
-                button.appendChild(badge);
-            }
-            const passed = record.bestPercentage >= 80;
-            const isFinal = cat === 'Final Exam';
-            if (isFinal) {
-                badge.className = 'tds-quiz-badge mt-3 inline-flex items-center justify-center gap-2 text-xs font-bold px-3 py-1 rounded-full bg-white/90 text-gray-900';
-            } else {
-                badge.className = `tds-quiz-badge mt-3 inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full ${passed ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'}`;
-            }
-            badge.innerHTML = `${passed ? '&#10003; Passed' : 'In Progress'} &bull; Best: ${record.bestPercentage}% (${record.bestScore}/${record.total})`;
+        const passedModulesCount = modules.filter(m => scores[m.id] && scores[m.id].bestPercentage >= 80).length;
+        const readinessPct = Math.round((passedModulesCount / modules.length) * 100);
+        const finalRecord = scores['Final Exam'];
+        const finalPassed = finalRecord && finalRecord.bestPercentage >= 80;
+        const totalPool = modules.reduce((sum, m) => sum + m.questions.length, 0);
+
+        const finalBannerClass = portal === 'shop'
+            ? 'bg-blue-600 hover:bg-blue-700 border-blue-700 text-white'
+            : 'bg-amber-400 hover:bg-amber-500 border-amber-500 text-gray-900';
+        const finalSubClass = portal === 'shop' ? 'text-blue-100' : 'text-gray-800';
+
+        categorySelection.innerHTML = `
+            <!-- Readiness Summary -->
+            <div class="mb-8 p-5 rounded-xl bg-gray-50 border border-gray-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900">Final Exam Readiness</h3>
+                        <p class="text-sm text-gray-600">Pass each module quiz (80%+) directly inside the training guides or below, then take the Comprehensive Final Exam.</p>
+                    </div>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap ${passedModulesCount === modules.length ? 'bg-green-100 text-green-800' : 'bg-gray-200 text-gray-800'}">
+                        ${passedModulesCount} / ${modules.length} Module Quizzes Passed
+                    </span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2.5 overflow-hidden">
+                    <div class="${portalData.accentBar} h-2.5 rounded-full transition-all duration-300" style="width: ${readinessPct}%"></div>
+                </div>
+            </div>
+
+            <!-- Individual Module Quizzes -->
+            <h3 class="text-xl font-bold text-gray-900 mb-4">Step 1: Individual Module Quizzes (${modules.length} Modules)</h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+                ${modules.map((m, idx) => {
+                    const rec = scores[m.id];
+                    const passed = rec && rec.bestPercentage >= 80;
+                    const badge = rec
+                        ? `<div class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full ${passed ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'}">${passed ? '&#10003; Passed' : 'In Progress'} &bull; Best: ${rec.bestPercentage}% (${rec.bestScore}/${rec.total})</div>`
+                        : `<div class="mt-3 inline-flex items-center text-xs font-semibold text-gray-500">${m.questions.length} questions &bull; Not taken yet</div>`;
+                    return `
+                        <button type="button" data-category="${escapeHtml(m.id)}" class="quiz-category-btn text-left p-5 rounded-lg border transition-all hover:shadow-md ${m.cardClass}">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Module ${idx + 1}</span>
+                            </div>
+                            <h4 class="font-bold text-lg mt-1 ${m.titleClass}">${escapeHtml(m.title)}</h4>
+                            <p class="text-xs text-gray-600 mt-1">${escapeHtml(m.subtitle)}</p>
+                            ${badge}
+                        </button>
+                    `;
+                }).join('')}
+            </div>
+
+            <!-- Step 2: Comprehensive Final Exam -->
+            <h3 class="text-xl font-bold text-gray-900 mb-4">Step 2: Certification Final Exam</h3>
+            <button type="button" data-category="Final Exam" class="quiz-category-btn w-full text-center p-7 rounded-xl border shadow-md transition-all ${finalBannerClass}">
+                <h4 class="font-extrabold text-2xl sm:text-3xl">Comprehensive ${portal === 'shop' ? 'Technician' : 'Sales'} Final Exam</h4>
+                <p class="text-sm sm:text-base mt-2 ${finalSubClass}">
+                    A randomized 25-question certification exam drawn from all ${modules.length} modules (${totalPool}-question bank). Pass with 80%+ and submit directly to management.
+                </p>
+                ${finalRecord
+                    ? `<div class="mt-4 inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full bg-white text-gray-900 shadow-sm">${finalPassed ? '&#10003; Certified' : 'In Progress'} &bull; Best Score: ${finalRecord.bestPercentage}% (${finalRecord.bestScore}/${finalRecord.total})</div>`
+                    : `<div class="mt-4 inline-flex items-center text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/20">Click to Begin Final Exam &rarr;</div>`
+                }
+            </button>
+        `;
+
+        categorySelection.querySelectorAll('.quiz-category-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                currentCategory = button.dataset.category;
+                startQuiz(currentCategory);
+            });
         });
     }
 
-    // Add a subtle "Back to Categories" button inside the quiz header if not present
+    // Add "Exit Quiz" button inside quiz header
     const quizHeader = document.getElementById('quiz-header');
     if (quizHeader && !document.getElementById('tds-quit-quiz-btn')) {
         const quitBtn = document.createElement('button');
@@ -71,17 +136,10 @@ window.initTDSQuiz = function initTDSQuiz({ portal, portalLabel, accentClass, al
             quizContainer.classList.add('hidden');
             resultsContainer.classList.add('hidden');
             categorySelection.classList.remove('hidden');
-            renderCategoryBadges();
+            renderHub();
         });
         quizHeader.appendChild(quitBtn);
     }
-
-    document.querySelectorAll('.quiz-category-btn').forEach(button => {
-        button.addEventListener('click', () => {
-            currentCategory = button.dataset.category;
-            startQuiz(currentCategory);
-        });
-    });
 
     function startQuiz(category) {
         currentQuestionIndex = 0;
@@ -89,11 +147,16 @@ window.initTDSQuiz = function initTDSQuiz({ portal, portalLabel, accentClass, al
         missedQuestions = [];
 
         if (category === 'Final Exam') {
-            const all = [];
-            for (const key in allQuestions) {
-                all.push(...allQuestions[key]);
-            }
-            currentQuestions = shuffle(all).slice(0, 25);
+            // Pull balanced coverage: at least 2 questions per module first, then fill to 25 from remaining pool
+            const picked = [];
+            const remainder = [];
+            modules.forEach(m => {
+                const shuffledMod = shuffle(m.questions);
+                picked.push(...shuffledMod.slice(0, 2));
+                remainder.push(...shuffledMod.slice(2));
+            });
+            const needed = Math.max(0, 25 - picked.length);
+            currentQuestions = shuffle([...picked, ...shuffle(remainder).slice(0, needed)]);
         } else {
             currentQuestions = shuffle(allQuestions[category] || []);
         }
@@ -102,7 +165,8 @@ window.initTDSQuiz = function initTDSQuiz({ portal, portalLabel, accentClass, al
         resultsContainer.classList.add('hidden');
         quizContainer.classList.remove('hidden');
 
-        document.getElementById('quiz-title').textContent = category;
+        document.getElementById('quiz-title').textContent =
+            category === 'Final Exam' ? `Comprehensive ${portal === 'shop' ? 'Technician' : 'Sales'} Final Exam` : `${category} Quiz`;
         displayQuestion();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -185,9 +249,14 @@ window.initTDSQuiz = function initTDSQuiz({ portal, portalLabel, accentClass, al
 
         const total = currentQuestions.length;
         const percentage = Math.round((score / total) * 100);
+        const passed = percentage >= 80;
 
         if (window.TDSProgress) {
             window.TDSProgress.saveQuizScore(portal, currentCategory, score, total);
+            // If passing an individual module quiz from the hub, also mark that module Complete!
+            if (passed && moduleById[currentCategory]) {
+                window.TDSProgress.setModuleCompleted(moduleById[currentCategory].url, true);
+            }
         }
 
         document.getElementById('score').textContent = score;
@@ -200,7 +269,7 @@ window.initTDSQuiz = function initTDSQuiz({ portal, portalLabel, accentClass, al
             resultsMessage.style.color = '#16a34a';
             statusLabel = 'PASSED WITH DISTINCTION';
         } else if (percentage >= 80) {
-            resultsMessage.textContent = `Great job (${percentage}%)! You passed this module.`;
+            resultsMessage.textContent = `Great job (${percentage}%)! You passed this assessment.`;
             resultsMessage.style.color = '#16a34a';
             statusLabel = 'PASSED';
         } else if (percentage >= 70) {
@@ -213,7 +282,6 @@ window.initTDSQuiz = function initTDSQuiz({ portal, portalLabel, accentClass, al
             statusLabel = 'NEEDS REVIEW';
         }
 
-        // Render Missed Questions Review & Printable Certificate inside resultsContainer
         let extras = document.getElementById('tds-quiz-extras');
         if (!extras) {
             extras = document.createElement('div');
@@ -269,12 +337,12 @@ window.initTDSQuiz = function initTDSQuiz({ portal, portalLabel, accentClass, al
                 <div class="text-center py-4">
                     <img src="/tds-white-w-outline-blk-small.png" alt="The Detail Shop" class="h-12 mx-auto mb-3">
                     <p class="text-xs font-bold uppercase tracking-widest text-gray-500">The Detail Shop &bull; Official Training Record</p>
-                    <h4 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-2">Certificate of Quiz Completion</h4>
+                    <h4 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-2">Certificate of ${currentCategory === 'Final Exam' ? 'Final Exam' : 'Quiz'} Completion</h4>
                     <p class="text-sm text-gray-600 mt-4">This certifies that</p>
                     <p id="tds-cert-name-display" class="text-2xl font-bold text-gray-900 border-b-2 border-gray-300 inline-block px-8 py-1 mt-1">${escapeHtml(savedName || '__________________________')}</p>
                     <p class="text-sm text-gray-600 mt-4">completed the <strong>${escapeHtml(portalLabel)} &mdash; ${escapeHtml(currentCategory)}</strong> assessment with a score of:</p>
                     <p class="text-3xl font-extrabold mt-2 text-gray-900">${score} / ${total} (${percentage}%)</p>
-                    <span class="inline-block mt-3 px-3 py-1 rounded-full text-xs font-bold ${percentage >= 80 ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'}">${statusLabel}</span>
+                    <span class="inline-block mt-3 px-3 py-1 rounded-full text-xs font-bold ${passed ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'}">${statusLabel}</span>
                     <div class="grid grid-cols-2 gap-6 mt-8 pt-6 border-t border-gray-200 text-xs text-gray-600 max-w-md mx-auto">
                         <div>
                             <p class="font-semibold text-gray-800">${escapeHtml(nowStr)}</p>
@@ -354,8 +422,6 @@ window.initTDSQuiz = function initTDSQuiz({ portal, portalLabel, accentClass, al
         document.getElementById('tds-print-cert-btn').addEventListener('click', () => {
             window.print();
         });
-
-        renderCategoryBadges();
     }
 
     document.getElementById('retake-quiz-btn').addEventListener('click', () => {
@@ -365,11 +431,12 @@ window.initTDSQuiz = function initTDSQuiz({ portal, portalLabel, accentClass, al
     document.getElementById('back-to-categories-btn').addEventListener('click', () => {
         resultsContainer.classList.add('hidden');
         categorySelection.classList.remove('hidden');
-        renderCategoryBadges();
+        renderHub();
     });
 
-    // Render saved scores on initial load (and after progress.js initializes)
-    renderCategoryBadges();
-    setTimeout(renderCategoryBadges, 250);
-    window.addEventListener('tds-progress-updated', renderCategoryBadges);
+    renderHub();
+    setTimeout(renderHub, 250);
+    window.addEventListener('tds-progress-updated', () => {
+        if (!categorySelection.classList.contains('hidden')) renderHub();
+    });
 };

@@ -3,7 +3,7 @@
  * Version 2.0 - Network-First for HTML/JS/CSS so pushed updates reach staff immediately,
  * with offline cache fallback and resilient install.
  */
-const CACHE_NAME = 'tds-portal-cache-v3';
+const CACHE_NAME = 'tds-portal-cache-v4';
 
 // Same-origin core app shell files only (never fail SW install due to third-party CDN hiccups)
 const CORE_SHELL_URLS = [
@@ -18,6 +18,8 @@ const CORE_SHELL_URLS = [
   '/search-index.js',
   '/checklist.js',
   '/scripts-helper.js',
+  '/quiz-data.js',
+  '/module-quiz.js',
   '/quiz-engine.js',
   '/manifest.json',
   '/tds_training_portal_logo.png',

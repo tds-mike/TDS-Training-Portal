@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TDS - Technician Knowledge Quiz</title>
+    <title>TDS - Technician Quizzes &amp; Final Exam</title>
     <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96x96.png">
@@ -17,13 +17,11 @@
     <script src="/footer.js" defer></script>
     <script src="/module-navigation.js" defer></script>
     <style>
-        body { font-family: 'Inter', sans-serif; }
         .quiz-option { transition: all 0.2s ease-in-out; }
         .quiz-option:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
         .quiz-option:disabled { cursor: not-allowed; }
         .quiz-option.correct { background-color: #16a34a; border-color: #15803d; color: white; }
         .quiz-option.incorrect { background-color: #dc2626; border-color: #b91c1c; color: white; }
-        .quiz-option.selected { background-color: #60a5fa; border-color: #2563eb; }
     </style>
 </head>
 <body class="bg-gray-100 text-gray-800">
@@ -32,60 +30,20 @@
 
     <main class="container mx-auto px-6 py-12">
         <section id="quiz-content">
-            <h2 class="no-print text-5xl font-bold mb-8 text-center text-blue-600">Technician Knowledge Quiz</h2>
-            
-            <!-- Quiz Category Selection -->
-            <div id="category-selection" class="bg-white p-8 rounded-lg shadow-md">
-                <p class="text-lg text-gray-600 max-w-3xl mb-8 mx-auto text-center">Select a category to start a practice quiz, or take the final comprehensive exam to certify your knowledge.</p>
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <button data-category="Safety & SOP" class="quiz-category-btn text-left p-6 bg-gray-50 hover:bg-gray-100 rounded-lg border">
-                        <h3 class="font-bold text-xl">Safety & SOP</h3>
-                        <p class="text-sm text-gray-600 mt-1">Test your knowledge of our core safety and workflow procedures.</p>
-                    </button>
-                    <button data-category="Chemicals" class="quiz-category-btn text-left p-6 bg-red-50 hover:bg-red-100 rounded-lg border border-red-200">
-                        <h3 class="font-bold text-xl text-red-700">Chemicals</h3>
-                        <p class="text-sm text-gray-600 mt-1">Test your understanding of our chemical arsenal and dilutions.</p>
-                    </button>
-                    <button data-category="Exterior" class="quiz-category-btn text-left p-6 bg-blue-50 hover:bg-blue-100 rounded-lg border border-blue-200">
-                        <h3 class="font-bold text-xl text-blue-700">Exterior Detailing</h3>
-                        <p class="text-sm text-gray-600 mt-1">Test your knowledge of the wash and paint correction process.</p>
-                    </button>
-                    <button data-category="Interior" class="quiz-category-btn text-left p-6 bg-green-50 hover:bg-green-100 rounded-lg border border-green-200">
-                        <h3 class="font-bold text-xl text-green-700">Interior Restoration</h3>
-                        <p class="text-sm text-gray-600 mt-1">Test your skills in cleaning and restoring interiors.</p>
-                    </button>
-                    <button data-category="Tint" class="quiz-category-btn text-left p-6 bg-purple-50 hover:bg-purple-100 rounded-lg border border-purple-200">
-                        <h3 class="font-bold text-xl text-purple-700">Window Tinting</h3>
-                        <p class="text-sm text-gray-600 mt-1">Test your knowledge of tinting procedures.</p>
-                    </button>
-                    <button data-category="PPF" class="quiz-category-btn text-left p-6 bg-indigo-50 hover:bg-indigo-100 rounded-lg border border-indigo-200">
-                        <h3 class="font-bold text-xl text-indigo-700">PPF Installation</h3>
-                        <p class="text-sm text-gray-600 mt-1">Test your skills in PPF prep and application.</p>
-                    </button>
-                    <button data-category="Ceramic Coatings" class="quiz-category-btn text-left p-6 bg-sky-50 hover:bg-sky-100 rounded-lg border border-sky-200">
-                        <h3 class="font-bold text-xl text-sky-700">Ceramic Coatings</h3>
-                        <p class="text-sm text-gray-600 mt-1">Test your mastery of prep, flashing, leveling, and curing.</p>
-                    </button>
-                    <button data-category="Vinyl Wrapping" class="quiz-category-btn text-left p-6 bg-teal-50 hover:bg-teal-100 rounded-lg border border-teal-200">
-                        <h3 class="font-bold text-xl text-teal-700">Vinyl Wrapping</h3>
-                        <p class="text-sm text-gray-600 mt-1">Test your knowledge of cast vinyl, glassing out, and post-heating.</p>
-                    </button>
-                    <button data-category="Final Exam" class="quiz-category-btn text-left p-6 bg-blue-500 hover:bg-blue-600 rounded-lg border border-blue-600 md:col-span-2 lg:col-span-3 text-center">
-                        <h3 class="font-bold text-2xl text-white">Comprehensive Final Exam</h3>
-                        <p class="text-sm text-blue-100 mt-1">A random selection of 25 questions from all categories.</p>
-                    </button>
-                </div>
-            </div>
+            <h2 class="no-print text-4xl sm:text-5xl font-bold mb-8 text-center text-blue-600">Technician Quizzes &amp; Final Exam</h2>
+
+            <!-- Quiz Category Selection & Final Exam Hub (populated by quiz-engine.js) -->
+            <div id="category-selection" class="bg-white p-6 sm:p-8 rounded-xl shadow-md"></div>
 
             <!-- Interactive Quiz Container -->
             <div id="quiz-container" class="hidden">
-                <div class="bg-white p-8 rounded-lg shadow-md">
-                    <div id="quiz-header" class="flex justify-between items-center mb-6">
+                <div class="bg-white p-6 sm:p-8 rounded-xl shadow-md">
+                    <div id="quiz-header" class="flex flex-wrap justify-between items-center gap-3 mb-6">
                         <h3 id="quiz-title" class="text-2xl font-bold"></h3>
                         <p id="quiz-progress-text" class="text-sm font-semibold text-gray-600"></p>
                     </div>
                     <div class="w-full bg-gray-200 rounded-full h-2.5 mb-8">
-                        <div id="quiz-progress-bar" class="bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div>
+                        <div id="quiz-progress-bar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
                     </div>
                     <div id="question-container">
                         <p id="question-text" class="text-xl font-semibold mb-6"></p>
@@ -95,140 +53,34 @@
                         <p id="feedback-text" class="text-lg font-bold"></p>
                     </div>
                     <div class="mt-8 flex justify-end">
-                        <button id="next-question-btn" class="hidden bg-gray-800 text-white font-bold py-2 px-6 rounded-lg hover:bg-gray-900">Next</button>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Results Container -->
-            <div id="results-container" class="hidden">
-                 <div class="no-print bg-white p-8 rounded-lg shadow-md text-center">
-                    <h3 class="text-4xl font-bold">Quiz Complete!</h3>
-                    <p class="text-2xl mt-4">You scored <span id="score" class="font-bold text-blue-600"></span> out of <span id="total-questions" class="font-bold"></span>.</p>
-                    <div id="results-message" class="mt-4 text-lg"></div>
-                    <div class="mt-8 space-x-4">
-                        <button id="retake-quiz-btn" class="bg-gray-800 text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-900">Retake This Quiz</button>
-                        <button id="back-to-categories-btn" class="bg-blue-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-blue-700">Back to Categories</button>
+                        <button id="next-question-btn" class="hidden bg-gray-800 text-white font-bold py-2.5 px-6 rounded-lg hover:bg-gray-900">Next Question</button>
                     </div>
                 </div>
             </div>
 
+            <!-- Results Container -->
+            <div id="results-container" class="hidden">
+                <div class="no-print bg-white p-8 rounded-xl shadow-md text-center">
+                    <h3 class="text-4xl font-bold">Quiz Complete!</h3>
+                    <p class="text-2xl mt-4">You scored <span id="score" class="font-bold text-blue-600"></span> out of <span id="total-questions" class="font-bold"></span>.</p>
+                    <div id="results-message" class="mt-4 text-lg font-semibold"></div>
+                    <div class="mt-8 flex flex-wrap justify-center gap-4">
+                        <button id="retake-quiz-btn" class="bg-gray-800 text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-900">Retake This Quiz</button>
+                        <button id="back-to-categories-btn" class="bg-blue-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-blue-700">Back to All Quizzes</button>
+                    </div>
+                </div>
+            </div>
         </section>
     </main>
 
     <main-footer></main-footer>
 
+    <script src="/quiz-data.js"></script>
+    <script src="/quiz-engine.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-
-            const allQuestions = {
-                "Safety & SOP": [
-                    { q: "What is the CRITICAL first step a technician must take before starting any work on a vehicle?", o: ["Start the job timer in Urable", "Gather their tools", "Confirm all approval documents are SIGNED in Urable", "Perform a wash"], a: "Confirm all approval documents are SIGNED in Urable" },
-                    { q: "According to the SOP, what are your 'Technician Photos' the ultimate proof of?", o: ["That the car was dirty", "Your skill and the value you provide", "That you completed the job", "That the customer was happy"], a: "Your skill and the value you provide" },
-                    { q: "What is the mandatory PPE when applying a ceramic coating?", o: ["Gloves only", "Safety glasses only", "Nitrile gloves, safety glasses, and a respirator", "Just good ventilation"], a: "Nitrile gloves, safety glasses, and a respirator" },
-                    { q: "You discover damage on a vehicle that was not noted in the sales inspection. What is the correct procedure?", o: ["Ignore it and continue working", "Fix it yourself without telling anyone", "Stop work, document it with photos in Urable, and immediately notify the Shop Manager", "Tell the customer when they pick up the car"], a: "Stop work, document it with photos in Urable, and immediately notify the Shop Manager" },
-                    { q: "What is the correct procedure for handling a chemical spill on your skin?", o: ["Wipe it with a dry towel", "Ignore it", "Wash the affected area thoroughly with soap and water", "Spray it with a different chemical"], a: "Wash the affected area thoroughly with soap and water" },
-                    { q: "During a detail, you realize a service the customer approved (e.g. Level 1 Polish) will not be sufficient to fix the issues you see. What is the technician's responsibility?", o: ["Do the best you can with the approved service", "Upgrade the service for free", "Stop, document the issue with photos/notes in Urable, and notify the sales team of the upsell opportunity", "Tell the customer at pickup that they should have paid for more"], a: "Stop, document the issue with photos/notes in Urable, and notify the sales team of the upsell opportunity" },
-                    { q: "What does the 'TDS Signature Finish' entail?", o: ["A quick wipe down", "Cleaning the glass and dressing the tires", "A comprehensive final presentation including sticker, mat, freshener, and thank you card", "Leaving the tools in the car"], a: "A comprehensive final presentation including sticker, mat, freshener, and thank you card" },
-                    { q: "Before starting a job, you must review the sales notes to understand what?", o: ["The price of the job", "The customer's specific concerns and priorities", "How long the job should take", "The color of the car"], a: "The customer's specific concerns and priorities" },
-                    { q: "If you are working on a large truck or SUV and cannot safely reach the roof, what should you do?", o: ["Skip the roof", "Stand on the tires", "Use a sturdy, approved step ladder", "Lean a towel on the door and stand on the door sill"], a: "Use a sturdy, approved step ladder" },
-                    { q: "What is the final action a technician must take in Urable upon completing a job?", o: ["Add more photos", "Check off the last checklist item", "Press the 'Stop' button on their assigned job timer", "Log out of the app"], a: "Press the 'Stop' button on their assigned job timer" }
-                ],
-                "Chemicals": [
-                    { q: "What is the correct dilution ratio for CARPRO PERL when used on interior plastics?", o: ["1:1 (Tires)", "1:3 (Exterior Trim)", "1:5 (Interior Plastics)", "1:10 (Leather)"], a: "1:5 (Interior Plastics)" },
-                    { q: "A vehicle has heavy mineral deposits (water spots). Which CARPRO soap is specifically designed to remove them due to its acidic nature?", o: ["Reset", "Lift", "Hydro2 Foam", "Descale"], a: "Descale" },
-                    { q: "What is the primary danger associated with using an Ozone Generator?", o: ["Fire hazard", "It is toxic to humans/pets if inhaled", "Can stain interiors", "Electrical shock"], a: "It is toxic to humans/pets if inhaled" },
-                    { q: "You need to clean a greasy engine bay. Which chemical is the most appropriate choice for this task?", o: ["CARPRO Eraser", "CARPRO PERL", "CARPRO MultiX at a strong dilution", "CARPRO Reset"], a: "CARPRO MultiX at a strong dilution" },
-                    { q: "Which chemical is mandatory for the final wipe-down before applying any ceramic coating to ensure a pure surface?", o: ["CARPRO Reset", "CARPRO MultiX", "CARPRO Eraser", "CARPRO TarX"], a: "CARPRO Eraser" },
-                    { q: "What type of water MUST be used for mixing PPF slip and tack solutions to avoid mineral contamination?", o: ["Tap Water", "Bottled Water", "Distilled Water", "Softened Water"], a: "Distilled Water" },
-                    { q: "A customer's car has fine scratches and needs a layer of protection before delivery. Which single CARPRO product is designed as an 'All-in-One' (AIO) that can achieve this?", o: ["CARPRO UltraCut", "CARPRO Reflect", "CARPRO Essence", "CARPRO Fixer"], a: "CARPRO Essence" },
-                    { q: "You are cleaning a car with a high-quality ceramic coating. Which soap should you choose for a routine maintenance wash to avoid damaging the coating?", o: ["A strong degreaser", "An acidic wheel cleaner", "A pH-neutral soap like CARPRO Reset", "A wash-and-wax soap"], a: "A pH-neutral soap like CARPRO Reset" },
-                    { q: "What is the key difference between an alkaline soap (like Lift) and an acidic soap (like Descale)?", o: ["There is no difference", "Alkaline is for minerals, Acidic is for grease", "Alkaline is effective on organic grime/oils, Acidic is effective on mineral deposits/water spots", "Alkaline is for interiors, Acidic is for exteriors"], a: "Alkaline is effective on organic grime/oils, Acidic is effective on mineral deposits/water spots" },
-                    { q: "You grab a spray bottle with no label. What is the correct and safe procedure?", o: ["Smell it to try and identify it", "Assume it's water and use it", "Safely dispose of the unknown chemical and remake the solution in a properly labeled bottle", "Spray a little on the floor to see what it does"], a: "Safely dispose of the unknown chemical and remake the solution in a properly labeled bottle" }
-                ],
-                "Exterior": [
-                    { q: "A PDG reads 85µm on a panel. What is the maximum level of paint correction that is safe to perform?", o: ["Wetsanding", "Two-Step Correction", "One-Step Correction", "Light Gloss Enhancement Only"], a: "Light Gloss Enhancement Only" },
-                    { q: "What is the primary purpose of a Decontamination Wash?", o: ["To make the car shiny", "To remove loose dirt only", "To remove bonded contaminants like iron and tar", "To prepare for a quick wax"], a: "To remove bonded contaminants like iron and tar" },
-                    { q: "When performing a two-step correction, what is the purpose of the second (polishing) step?", o: ["To remove deep scratches", "To add a layer of wax", "To remove compounding haze and refine the gloss", "To clean the paint"], a: "To remove compounding haze and refine the gloss" },
-                    { q: "What is the visual cue that a ceramic coating is ready to be leveled (wiped off)?", o: ["It turns white", "It creates a 'rainbow' or 'oil slick' effect", "It becomes sticky", "It disappears completely"], a: "It creates a 'rainbow' or 'oil slick' effect" },
-                    { q: "What is the correct procedure if you discover a cured ceramic coating high spot the next day?", o: ["Apply more coating over it", "Wash the car again", "It must be polished off with a machine polisher and the panel re-coated", "Wipe it with a wet towel"], a: "It must be polished off with a machine polisher and the panel re-coated" },
-                    { q: "In what order should a Decontamination Wash be performed?", o: ["Wash, Clay, Iron Remover", "Iron Remover, Clay, Wash", "Wash, Iron Remover, Clay", "Clay, Wash, Iron Remover"], a: "Wash, Iron Remover, Clay" },
-                    { q: "What is the 'two-bucket method' designed to prevent?", o: ["Using too much soap", "The water getting dirty", "Inducing swirl marks and scratches during the wash", "Wasting water"], a: "Inducing swirl marks and scratches during the wash" },
-                    { q: "What is the first area of the car you should always clean during the wash process?", o: ["The roof", "The hood", "The wheels, tires, and fender wells", "The glass"], a: "The wheels, tires, and fender wells" },
-                    { q: "What is the purpose of the 'baggie test' during a vehicle inspection?", o: ["To check for dust", "To amplify your sense of touch to feel for bonded surface contaminants", "To see if the paint is wet", "To protect your hand"], a: "To amplify your sense of touch to feel for bonded surface contaminants" },
-                    { q: "You've finished polishing a panel. What is the mandatory next step before applying a coating or sealant?", o: ["Wipe it with a dry towel", "Rinse it with water", "Perform a thorough wipe-down with an oil remover like CARPRO Eraser", "Let it air dry for an hour"], a: "Perform a thorough wipe-down with an oil remover like CARPRO Eraser" }
-                ],
-                "Interior": [
-                    { q: "What is the first step in the 'Full Interior Restoration' workflow after removing all personal items?", o: ["Vacuuming", "Shampooing carpets", "The 'Back-to-Front' Air Purge", "Cleaning the glass"], a: "The 'Back-to-Front' Air Purge" },
-                    { q: "You encounter Alcantara seats. Which product is strictly forbidden for cleaning them?", o: ["A dedicated Alcantara cleaner", "A soft brush", "A degreaser or harsh APC", "A damp microfiber towel"], a: "A degreaser or harsh APC" },
-                    { q: "When cleaning perforated leather, what is the correct technique to avoid clogging the holes?", o: ["Spray cleaner directly onto the seat", "Use a pressure washer", "Spray cleaner onto your brush or towel first", "Avoid cleaning it"], a: "Spray cleaner onto your brush or towel first" },
-                    { q: "Which of these is NOT part of the 'TDS Signature Finish'?", o: ["Applying a TDS sticker to the door jamb", "Placing a paper floor mat on the driver's side", "Leaving the invoice on the passenger seat", "Hanging a TDS air freshener"], a: "Leaving the invoice on the passenger seat" },
-                    { q: "You have a vehicle with a severe smoke odor. What is the required process?", o: ["Spray extra air freshener", "A deep cleaning of all surfaces followed by a separate Ozone Generator treatment", "Only use the Ozone Generator", "Only perform a deep cleaning"], a: "A deep cleaning of all surfaces followed by a separate Ozone Generator treatment" },
-                    { q: "What is the safest and most effective tool for removing embedded pet hair from carpets?", o: ["A vacuum cleaner only", "A stiff bristle brush", "A rubber pet hair brush or stone", "Duct tape"], a: "A rubber pet hair brush or stone" },
-                    { q: "What is the 'Loop' method in an interior detail and why is it important?", o: ["Cleaning in circles to save time", "Working around the car in a systematic circle (e.g., driver's side, rear, passenger's side) to avoid re-contaminating clean areas", "A special type of vacuum", "The shape of the extractor hose"], a: "Working around the car in a systematic circle (e.g., driver's side, rear, passenger's side) to avoid re-contaminating clean areas" },
-                    { q: "A customer has a coffee stain on a fabric seat. What is the correct first step?", o: ["Immediately use the hot water extractor", "Blot the stain with a gentle cleaner on a towel; do not scrub", "Scrub the stain aggressively with a stiff brush", "Pour water on it"], a: "Blot the stain with a gentle cleaner on a towel; do not scrub" },
-                    { q: "How should you clean a sensitive piano black trim piece or a navigation screen?", o: ["With a paper towel and glass cleaner", "With a plush microfiber towel and a dedicated interior quick detailer like CARPRO InnerQD", "With a degreaser", "With a wet scrub pad"], a: "With a plush microfiber towel and a dedicated interior quick detailer like CARPRO InnerQD" },
-                    { q: "Why is it important to clean the headliner first during an interior detail?", o: ["It's the easiest part", "So any dirt or drips fall down onto surfaces that haven't been cleaned yet", "It's the least important part", "It doesn't matter what order you clean in"], a: "So any dirt or drips fall down onto surfaces that haven't been cleaned yet" }
-                ],
-                "Tint": [
-                    { q: "What is the TDS Standard for an installation with a visible crease or several specs of debris?", o: ["Offer a discount", "Ignore it", "When in doubt, redo it", "Try to hide it"], a: "When in doubt, redo it" },
-                    { q: "What is the critical aftercare instruction for every window tint customer?", o: ["Don't wash the car for a week", "Avoid direct sunlight", "Do not roll down the windows for 3-5 days", "Apply wax to the tint"], a: "Do not roll down the windows for 3-5 days" },
-                    { q: "What is the primary, faster method taught for shrinking film on side windows?", o: ["Traditional Shrink", "Snap-Shrink", "Dry Shrink", "No-Shrink method"], a: "Snap-Shrink" },
-                    { q: "Which type of tint film requires more heat and time to shrink properly due to its thickness and density?", o: ["Dyed Film", "Carbon Film", "Ceramic Film", "All films shrink the same"], a: "Ceramic Film" },
-                    { q: "What is the purpose of 'flushing the seals' during glass prep?", o: ["To lubricate the rubber", "To force water and hidden debris out from the edges", "To cool down the glass", "To make the film stick better"], a: "To force water and hidden debris out from the edges" },
-                    { q: "You are shrinking a rear windshield and you get a large 'finger' that won't lay down. What is the most likely cause?", o: ["Not enough heat", "Too much heat in one spot, causing the film to over-shrink", "The glass is too clean", "The slip solution is too strong"], a: "Too much heat in one spot, causing the film to over-shrink" },
-                    { q: "Why is it important to use a high-quality, ammonia-free glass cleaner on tinted windows?", o: ["Ammonia can break down the film's adhesive and cause bubbling or peeling", "Ammonia makes the glass too slick", "It doesn't matter what cleaner you use", "Ammonia can stain the dot matrix"], a: "Ammonia can break down the film's adhesive and cause bubbling or peeling" },
-                    { q: "The 'H-Pattern' is the foundational technique for shrinking what type of glass?", o: ["Side windows", "Quarter glass", "Large, curved glass like rear windshields", "Sunroofs"], a: "Large, curved glass like rear windshields" },
-                    { q: "A customer sees small water pockets or a hazy look a day after installation. What should you tell them?", o: ["The tint job is ruined and needs to be redone", "This is normal; the moisture will evaporate through the film as it cures over the next few days", "They should park the car in a cold garage", "They should try to squeegee it out themselves"], a: "This is normal; the moisture will evaporate through the film as it cures over the next few days" },
-                    { q: "What is the primary reason we use a plotter to cut tint patterns?", o: ["It uses more film", "It's slower but more accurate", "It ensures precision and safety by not taking a blade to the vehicle's glass", "It's the only way to cut ceramic film"], a: "It ensures precision and safety by not taking a blade to the vehicle's glass" }
-                ],
-                "PPF": [
-                    { q: "What is the audible sound a technician should listen for when trimming PPF with a blade?", o: ["A loud pop", "A tearing sound", "An audible 'squeak'", "Silence"], a: "An audible 'squeak'" },
-                    { q: "When is it appropriate to use an adhesive promoter like ProBond?", o: ["On all installations", "Never", "As a last resort on extremely difficult areas", "To make the film easier to remove"], a: "As a last resort on extremely difficult areas" },
-                    { q: "What is the purpose of wrapping edges during a PPF installation?", o: ["To use more film", "To make it easier to remove", "To create a cleaner, virtually invisible look", "To trap moisture"], a: "To create a cleaner, virtually invisible look" },
-                    { q: "The 'Float, Anchor, and Squeegee' is the universal technique for what?", o: ["Washing a car", "Applying PPF", "Applying a ceramic coating", "Cleaning interiors"], a: "Applying PPF" },
-                    { q: "What is the first step in the 'Non-Negotiable Prep Protocol' for PPF?", o: ["A Level 1 Polish", "Final Eraser wipe-down", "A Surgical Decontamination Wash", "Hardware removal"], a: "A Surgical Decontamination Wash" },
-                    { q: "You have an air bubble under the film after squeegeeing. What is the correct way to remove it?", o: ["Leave it and hope it goes away", "Use a sharp blade to pop it", "Lift the film carefully, re-spray slip solution, and re-squeegee the area", "Heat it with a torch"], a: "Lift the film carefully, re-spray slip solution, and re-squeegee the area" },
-                    { q: "What is the maximum percentage you should generally stretch PPF to avoid distorting the adhesive and top coat?", o: ["5%", "10-15%", "25%", "50%"], a: "10-15%" },
-                    { q: "You see 'silvering' (tiny moisture pockets) under the film after installation. What should you do?", o: ["Immediately rip the film off", "Re-squeegee the area with firm pressure and know that most small spots will evaporate during curing", "Add more slip solution", "It's a permanent flaw"], a: "Re-squeegee the area with firm pressure and know that most small spots will evaporate during curing" },
-                    { q: "What is the primary difference between a 'heat-activated' and 'instant' self-healing top coat?", o: ["One is glossy, one is matte", "Heat-activated requires sun or a heat gun to fix scratches, while instant self-heals at room temperature", "Instant self-healing is only for colored films", "There is no difference"], a: "Heat-activated requires sun or a heat gun to fix scratches, while instant self-heals at room temperature" },
-                    { q: "A customer must not do what for the first week after a PPF installation?", o: ["Drive the car", "Park in the sun", "Use a high-pressure washer on the film's edges", "Look at the film too closely"], a: "Use a high-pressure washer on the film's edges" }
-                ],
-                "Ceramic Coatings": [
-                    { q: "What is the ideal bay temperature range for applying a ceramic coating?", o: ["40-55°F", "60-80°F (15-27°C)", "85-100°F", "Temperature does not matter"], a: "60-80°F (15-27°C)" },
-                    { q: "What is the mandatory final prep step immediately before applying a ceramic coating?", o: ["Apply a spray wax", "Wash with alkaline soap only", "Perform a meticulous wipe-down with CARPRO Eraser to remove all polishing oils", "Wet the panel lightly with distilled water"], a: "Perform a meticulous wipe-down with CARPRO Eraser to remove all polishing oils" },
-                    { q: "How large of a section should you work on at a time when applying a ceramic coating?", o: ["An entire side of the car", "A full hood at once", "Small, manageable 2'x2' sections", "One square inch at a time"], a: "Small, manageable 2'x2' sections" },
-                    { q: "Which application pattern ensures complete, even ceramic coating coverage?", o: ["Circular wax motions", "Single vertical passes only", "Cross-hatch pattern (up/down, then left/right)", "Random zig-zags"], a: "Cross-hatch pattern (up/down, then left/right)" },
-                    { q: "What is the purpose of the two-towel removal technique after a coating flashes?", o: ["Both towels apply more product", "Towel 1 (short-nap) levels the coating; Towel 2 (plush) performs the final streak-free buff", "Towel 1 dries water; Towel 2 adds wax", "To save time by using both hands at once"], a: "Towel 1 (short-nap) levels the coating; Towel 2 (plush) performs the final streak-free buff" },
-                    { q: "Which CARPRO coating is our top-tier nano-diamond infused coating for maximum scratch resistance?", o: ["CQUARTZ Lite", "CQUARTZ SiC", "DQUARTZ Professional", "CARPRO Release"], a: "DQUARTZ Professional" },
-                    { q: "What should you apply if a freshly coated vehicle MUST be delivered before completing a full 24-hour dry cure?", o: ["CARPRO Eraser", "CARPRO Release", "CARPRO IronX", "Standard carnauba paste wax"], a: "CARPRO Release" },
-                    { q: "How do you fix a ceramic coating high spot if you catch it within minutes of application?", o: ["Immediately sand it with 3000 grit", "Re-apply a small amount of coating to reactivate the solvents, then level and buff it off cleanly", "Spray glass cleaner on it", "Leave it alone until it cures"], a: "Re-apply a small amount of coating to reactivate the solvents, then level and buff it off cleanly" },
-                    { q: "How long must a newly coated vehicle stay dry in a safe curing area before exposure to water?", o: ["30 minutes", "2 hours", "At least 12-24 hours", "Only until it feels dry to the touch"], a: "At least 12-24 hours" },
-                    { q: "According to the handoff script, how long must the customer wait before washing their newly ceramic-coated vehicle?", o: ["24 hours", "3 days", "At least 7 days", "30 days"], a: "At least 7 days" }
-                ],
-                "Vinyl Wrapping": [
-                    { q: "Why does TDS exclusively use Cast vinyl films (3M, Avery, KPMF) instead of Calendered vinyl?", o: ["Cast film is cheaper", "Cast film has no memory and won't shrink back, peel, or crack over time", "Calendered film is only available in gloss", "Cast film does not require prep"], a: "Cast film has no memory and won't shrink back, peel, or crack over time" },
-                    { q: "What is the mandatory final surface cleaner used on panels, edges, and seams right before applying vinyl?", o: ["Window cleaner", "70% Isopropyl Alcohol (IPA)", "Soap and water", "Tire dressing"], a: "70% Isopropyl Alcohol (IPA)" },
-                    { q: "What does 'glassing out' the vinyl mean during installation?", o: ["Cleaning the windows first", "Creating even tension from your anchor point so the vinyl floats smoothly over the panel like a pane of glass", "Heating the vinyl until it melts glossy", "Applying ceramic coating over the vinyl"], a: "Creating even tension from your anchor point so the vinyl floats smoothly over the panel like a pane of glass" },
-                    { q: "At what angle should you hold a buffered squeegee while laying down vinyl?", o: ["90 degrees straight up", "45-degree angle with firm, overlapping strokes", "Flat parallel to the panel", "Angle does not matter"], a: "45-degree angle with firm, overlapping strokes" },
-                    { q: "What is the critical post-heating temperature range required for every edge and stretched area of a vinyl wrap?", o: ["100-120°F", "140-150°F", "180-200°F (82-93°C), verified with an IR thermometer", "300°F until the film smokes"], a: "180-200°F (82-93°C), verified with an IR thermometer" },
-                    { q: "Why is post-heating mandatory on edges and recessed/stretched areas?", o: ["To make the color darker", "It kills the film's memory and locks it into its new shape so it won't lift or peel", "To dry out soap underneath", "To make the vinyl easier to peel off later"], a: "It kills the film's memory and locks it into its new shape so it won't lift or peel" },
-                    { q: "How should you handle Adhesive Promoter (Primer 94) on a vinyl wrap?", o: ["Coat the entire vehicle with it", "Use it sparingly as a last resort on extreme recessed areas", "Mix it with IPA", "Use it on all flat hood panels"], a: "Use it sparingly as a last resort on extreme recessed areas" },
-                    { q: "What tool allows you to create clean, blade-free seams and edges without risking paint cuts?", o: ["A razor scraper", "3M Knifeless Tape", "A heat gun", "Wrap magnets"], a: "3M Knifeless Tape" },
-                    { q: "What is the correct technique to fix a wrinkle or bubble during vinyl application?", o: ["Slice it open with a blade immediately", "Squeegee harder until it flattens", "Gently lift the vinyl past the wrinkle, apply light heat to relax it, and re-apply with even tension", "Cover it with a patch of vinyl"], a: "Gently lift the vinyl past the wrinkle, apply light heat to relax it, and re-apply with even tension" },
-                    { q: "What are the key curing and washing instructions to share with a vinyl wrap customer at handoff?", o: ["Run it through a brush car wash immediately", "Keep out of rain for 48 hours if possible, do not wash for at least one week, and hand wash only thereafter", "Pressure wash the edges daily", "No curing time is needed"], a: "Keep out of rain for 48 hours if possible, do not wash for at least one week, and hand wash only thereafter" }
-                ]
-            };
-
-            window.initTDSQuiz({
-                portal: 'shop',
-                portalLabel: 'Shop Technician Portal',
-                accentClass: 'bg-blue-600 hover:bg-blue-700 text-white',
-                allQuestions
-            });
+            window.initTDSQuizHub('shop');
         });
     </script>
-    <script src="/quiz-engine.js"></script>
 </body>
 </html>
-
