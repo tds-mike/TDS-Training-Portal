@@ -4,12 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TDS - Sales Knowledge Quiz</title>
-    <script src="../auth.js"></script>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96x96.png">
+    <link rel="shortcut icon" href="/icons/favicon.ico">
+    <meta name="theme-color" content="#111827">
+    <script src="/auth.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="../navigation.js" defer></script>
-    <script src="../footer.js" defer></script>
-    <script src="../module-navigation.js" defer></script>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/navigation.js" defer></script>
+    <script src="/footer.js" defer></script>
+    <script src="/module-navigation.js" defer></script>
     <style>
         body { font-family: 'Inter', sans-serif; }
         .quiz-option { transition: all 0.2s ease-in-out; }
@@ -20,13 +26,13 @@
         .quiz-option.selected { background-color: #60a5fa; border-color: #2563eb; }
     </style>
 </head>
-<body class="bg-gray-100 text-gray-800" oncontextmenu="return false;">
+<body class="bg-gray-100 text-gray-800">
 
     <main-header></main-header>
 
     <main class="container mx-auto px-6 py-12">
         <section id="quiz-content">
-            <h2 class="text-5xl font-bold mb-8 text-center text-amber-500">Sales Knowledge Quiz</h2>
+            <h2 class="no-print text-5xl font-bold mb-8 text-center text-amber-500">Sales Knowledge Quiz</h2>
             
             <!-- Quiz Category Selection -->
             <div id="category-selection" class="bg-white p-8 rounded-lg shadow-md">
@@ -91,7 +97,7 @@
             
             <!-- Results Container -->
             <div id="results-container" class="hidden">
-                 <div class="bg-white p-8 rounded-lg shadow-md text-center">
+                 <div class="no-print bg-white p-8 rounded-lg shadow-md text-center">
                     <h3 class="text-4xl font-bold">Quiz Complete!</h3>
                     <p class="text-2xl mt-4">You scored <span id="score" class="font-bold text-amber-500"></span> out of <span id="total-questions" class="font-bold"></span>.</p>
                     <div id="results-message" class="mt-4 text-lg"></div>
@@ -209,143 +215,15 @@
                 ]
             };
 
-            const categorySelection = document.getElementById('category-selection');
-            const quizContainer = document.getElementById('quiz-container');
-            const resultsContainer = document.getElementById('results-container');
-            
-            let currentQuestions = [];
-            let currentQuestionIndex = 0;
-            let score = 0;
-            let currentCategory = '';
-
-            document.querySelectorAll('.quiz-category-btn').forEach(button => {
-                button.addEventListener('click', () => {
-                    currentCategory = button.dataset.category;
-                    startQuiz(currentCategory);
-                });
-            });
-
-            function startQuiz(category) {
-                currentQuestionIndex = 0;
-                score = 0;
-                
-                if (category === 'Final Exam') {
-                    // Create a pool of all questions
-                    let all = [];
-                    for (const key in allQuestions) {
-                        all.push(...allQuestions[key]);
-                    }
-                    // Shuffle all and pick 25
-                    currentQuestions = all.sort(() => 0.5 - Math.random()).slice(0, 25);
-                } else {
-                    currentQuestions = [...allQuestions[category]].sort(() => 0.5 - Math.random());
-                }
-
-                categorySelection.classList.add('hidden');
-                resultsContainer.classList.add('hidden');
-                quizContainer.classList.remove('hidden');
-                
-                document.getElementById('quiz-title').textContent = category;
-                displayQuestion();
-            }
-
-            function displayQuestion() {
-                const question = currentQuestions[currentQuestionIndex];
-                document.getElementById('question-text').textContent = question.q;
-                
-                const optionsContainer = document.getElementById('options-container');
-                optionsContainer.innerHTML = '';
-                
-                // Use original order for options
-                const options = question.o;
-                
-                options.forEach(option => {
-                    const button = document.createElement('button');
-                    button.textContent = option;
-                    button.classList.add('quiz-option', 'w-full', 'text-left', 'p-4', 'bg-white', 'border', 'rounded-lg');
-                    button.addEventListener('click', selectAnswer);
-                    optionsContainer.appendChild(button);
-                });
-                
-                updateProgress();
-                document.getElementById('next-question-btn').classList.add('hidden');
-                document.getElementById('feedback-text').textContent = '';
-            }
-
-            function selectAnswer(e) {
-                const selectedButton = e.target;
-                const selectedAnswer = selectedButton.textContent;
-                const correctAnswer = currentQuestions[currentQuestionIndex].a;
-                
-                const feedbackText = document.getElementById('feedback-text');
-
-                if (selectedAnswer === correctAnswer) {
-                    score++;
-                    selectedButton.classList.add('correct');
-                    feedbackText.textContent = "Correct!";
-                    feedbackText.style.color = '#16a34a';
-                } else {
-                    selectedButton.classList.add('incorrect');
-                     feedbackText.textContent = `Incorrect. The correct answer is: ${correctAnswer}`;
-                     feedbackText.style.color = '#dc2626';
-                }
-                
-                document.querySelectorAll('.quiz-option').forEach(button => {
-                    button.disabled = true; // Disable all options
-                    if (button.textContent === correctAnswer) {
-                       if(!button.classList.contains('correct')) button.classList.add('correct');
-                    }
-                });
-
-                document.getElementById('next-question-btn').classList.remove('hidden');
-            }
-            
-            function updateProgress() {
-                const progress = ((currentQuestionIndex + 1) / currentQuestions.length) * 100;
-                document.getElementById('quiz-progress-bar').style.width = `${progress}%`;
-                document.getElementById('quiz-progress-text').textContent = `Question ${currentQuestionIndex + 1} of ${currentQuestions.length}`;
-            }
-
-            document.getElementById('next-question-btn').addEventListener('click', () => {
-                currentQuestionIndex++;
-                if (currentQuestionIndex < currentQuestions.length) {
-                    displayQuestion();
-                } else {
-                    showResults();
-                }
-            });
-
-            function showResults() {
-                quizContainer.classList.add('hidden');
-                resultsContainer.classList.remove('hidden');
-                
-                document.getElementById('score').textContent = score;
-                document.getElementById('total-questions').textContent = currentQuestions.length;
-                
-                const percentage = Math.round((score / currentQuestions.length) * 100);
-                const resultsMessage = document.getElementById('results-message');
-                if (percentage >= 90) {
-                    resultsMessage.textContent = "Excellent work! You've mastered this subject.";
-                    resultsMessage.style.color = '#16a34a';
-                } else if (percentage >= 70) {
-                    resultsMessage.textContent = "Good job! A little more review and you'll be an expert.";
-                     resultsMessage.style.color = '#ca8a04';
-                } else {
-                    resultsMessage.textContent = "Good effort. Review the training materials and try this quiz again.";
-                     resultsMessage.style.color = '#dc2626';
-                }
-            }
-
-            document.getElementById('retake-quiz-btn').addEventListener('click', () => {
-                startQuiz(currentCategory);
-            });
-            
-            document.getElementById('back-to-categories-btn').addEventListener('click', () => {
-                resultsContainer.classList.add('hidden');
-                categorySelection.classList.remove('hidden');
+            window.initTDSQuiz({
+                portal: 'sales',
+                portalLabel: 'Sales Team Portal',
+                accentClass: 'bg-amber-500 hover:bg-amber-600 text-gray-900',
+                allQuestions
             });
         });
     </script>
+    <script src="/quiz-engine.js"></script>
 </body>
 </html>
 

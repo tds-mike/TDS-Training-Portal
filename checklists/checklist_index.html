@@ -4,11 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TDS - Printable Checklists</title>
-    <script src="../auth.js"></script>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96x96.png">
+    <link rel="shortcut icon" href="/icons/favicon.ico">
+    <meta name="theme-color" content="#111827">
+    <script src="/auth.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="../navigation.js" defer></script>
-    <script src="../footer.js" defer></script>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/navigation.js" defer></script>
+    <script src="/footer.js" defer></script>
     <style>
         body { font-family: 'Inter', sans-serif; }
         .card-link { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; border: 1px solid transparent; }
@@ -19,7 +25,7 @@
         }
     </style>
 </head>
-<body class="bg-gray-100 text-gray-800" oncontextmenu="return false;">
+<body class="bg-gray-100 text-gray-800">
 
     <main-header></main-header>
 
@@ -42,7 +48,7 @@
                     <p class="text-gray-600 text-sm">The complete process from job start to final handoff, integrating Urable and our quality standards.</p>
                 </a>
                 
-                <a href="checlist_decon_wash.html" target="_blank" class="block bg-white p-6 rounded-lg shadow card-link">
+                <a href="checklist_decon_wash.html" target="_blank" class="block bg-white p-6 rounded-lg shadow card-link">
                      <div class="flex items-center mb-3">
                         <div class="mr-4 text-blue-600"><svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg></div>
                         <h3 class="text-xl font-semibold text-blue-600">Decontamination Wash</h3>

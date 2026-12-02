@@ -4,12 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TDS - Exterior Detailing Guide</title>
-    <script src="../auth.js"></script>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96x96.png">
+    <link rel="shortcut icon" href="/icons/favicon.ico">
+    <meta name="theme-color" content="#111827">
+    <script src="/auth.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="../navigation.js" defer></script>
-    <script src="../footer.js" defer></script>
-    <script src="../module-navigation.js" defer></script>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/navigation.js" defer></script>
+    <script src="/footer.js" defer></script>
+    <script src="/module-navigation.js" defer></script>
     <style>
         body { font-family: 'Inter', sans-serif; }
         .section-title { border-bottom-width: 2px; padding-bottom: 0.5rem; }
@@ -18,7 +24,7 @@
         .danger-box { background-color: #FEE2E2; border-left: 4px solid #EF4444; padding: 1.5rem; border-radius: 0.25rem; }
     </style>
 </head>
-<body class="bg-gray-100 text-gray-800" oncontextmenu="return false;">
+<body class="bg-gray-100 text-gray-800">
 
     <main-header></main-header>
 
@@ -81,7 +87,7 @@
             <div class="pro-tip">
                 <h4 class="font-bold">Watch: The Full Decontamination Wash</h4>
                 <p>This video covers the entire process, from wheel cleaning and the two-bucket method to chemical and mechanical decontamination steps.</p>
-                <p class="mt-2 text-center font-semibold">[Video Tutorial Placeholder]</p>
+                <p class="mt-2 text-center font-semibold"><span class="inline-flex items-center gap-1.5 text-gray-500 italic"><svg class="w-4 h-4 text-amber-500 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Video Tutorial Coming Soon</span></p>
             </div>
             <p class="mb-4"><strong>Goal:</strong> To remove ALL above and below-surface bonded contaminants. <strong>Time:</strong> 45-90 minutes.</p>
             <div class="space-y-8">
@@ -137,7 +143,7 @@
                      <ul class="list-decimal list-inside space-y-3 pl-4">
                         <li><strong>Two-Bucket Contact Wash & Detail Areas:</strong>
                             <div class="my-4">
-                                <img src="https://placehold.co/800x400/E0E7FF/4F46E5?text=Two-Bucket+Method+with+Grit+Guards" alt="Diagram of the two-bucket wash method with grit guards" class="rounded-lg shadow-md mx-auto">
+                                <img src="https://placehold.co/800x400/E0E7FF/4F46E5?text=Two-Bucket+Method+with+Grit+Guards" alt="Diagram of the two-bucket wash method with grit guards" class="rounded-lg shadow-md mx-auto" loading="lazy">
                                 <p class="text-center text-xs mt-2 text-gray-500">The two-bucket method is essential for preventing scratches during the contact wash.</p>
                             </div>
                             <ol class="list-decimal list-inside ml-6 mt-2 space-y-2 text-sm text-gray-700">
@@ -155,7 +161,7 @@
                         </li>
                         <li><strong>Chemical Decontamination (Iron & Tar):</strong>
                             <div class="my-4">
-                                 <img src="https://placehold.co/800x400/FEE2E2/B91C1C?text=IronX+'Bleeding'+Effect+on+Paint" alt="Car paint showing the purple bleeding effect of IronX dissolving iron particles" class="rounded-lg shadow-md mx-auto">
+                                 <img src="https://placehold.co/800x400/FEE2E2/B91C1C?text=IronX+'Bleeding'+Effect+on+Paint" alt="Car paint showing the purple bleeding effect of IronX dissolving iron particles" class="rounded-lg shadow-md mx-auto" loading="lazy">
                                  <p class="text-center text-xs mt-2 text-gray-500">The dramatic purple reaction shows iron fallout being safely dissolved from the paint.</p>
                             </div>
                             <ol class="list-decimal list-inside ml-6 mt-2 space-y-2 text-sm text-gray-700">
@@ -192,7 +198,7 @@
                          </li>
                          <li><strong>Towel Dry Body Panels:</strong>
                             <div class="my-4">
-                                 <img src="https://placehold.co/800x400/FEF3C7/D97706?text=Safe+Drying+Technique+-+The+Drag+Method" alt="A large microfiber towel being gently dragged across a car hood to dry it safely" class="rounded-lg shadow-md mx-auto">
+                                 <img src="https://placehold.co/800x400/FEF3C7/D97706?text=Safe+Drying+Technique+-+The+Drag+Method" alt="A large microfiber towel being gently dragged across a car hood to dry it safely" class="rounded-lg shadow-md mx-auto" loading="lazy">
                                  <p class="text-center text-xs mt-2 text-gray-500">The drag method minimizes pressure on the paint, reducing the risk of scratches.</p>
                             </div>
                             <ol class="list-decimal list-inside ml-6 mt-2 space-y-2 text-sm text-gray-700">
@@ -232,7 +238,7 @@
             <div class="pro-tip">
                 <h4 class="font-bold">Watch: The Maintenance Wash</h4>
                 <p>This video demonstrates the efficient and safe process for a routine maintenance wash on a well-kept vehicle.</p>
-                <p class="mt-2 text-center font-semibold">[Video Tutorial Placeholder]</p>
+                <p class="mt-2 text-center font-semibold"><span class="inline-flex items-center gap-1.5 text-gray-500 italic"><svg class="w-4 h-4 text-amber-500 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Video Tutorial Coming Soon</span></p>
             </div>
             <p class="mb-4"><strong>Goal:</strong> To safely clean a well-maintained or ceramic-coated vehicle without inflicting new scratches. <strong>Time:</strong> 20-45 minutes.</p>
             <ul class="list-decimal list-inside space-y-4 pl-4">
@@ -270,7 +276,7 @@
                  <div class="pro-tip">
                     <h4 class="font-bold">Watch: Sealant & Wax Application</h4>
                     <p>This video demonstrates the "less is more" principle for applying thin, even coats of sealants and waxes for easy removal and a streak-free finish.</p>
-                    <p class="mt-2 text-center font-semibold">[Video Tutorial Placeholder]</p>
+                    <p class="mt-2 text-center font-semibold"><span class="inline-flex items-center gap-1.5 text-gray-500 italic"><svg class="w-4 h-4 text-amber-500 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Video Tutorial Coming Soon</span></p>
                 </div>
                 <ul class="list-disc list-inside space-y-2 pl-4">
                     <li><strong>Spray Sealant (Reload):</strong> Lightly mist onto a microfiber applicator. Wipe onto a 3'x3' section. With a separate, clean microfiber towel, immediately buff the area to a high gloss.</li>

@@ -4,12 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TDS - Safety Procedures</title>
-    <script src="../auth.js"></script>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96x96.png">
+    <link rel="shortcut icon" href="/icons/favicon.ico">
+    <meta name="theme-color" content="#111827">
+    <script src="/auth.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="../navigation.js" defer></script>
-    <script src="../footer.js" defer></script>
-    <script src="../module-navigation.js" defer></script>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/navigation.js" defer></script>
+    <script src="/footer.js" defer></script>
+    <script src="/module-navigation.js" defer></script>
     <style>
         body { font-family: 'Inter', sans-serif; }
         .nav-link { transition: all 0.2s ease; padding-bottom: 4px; border-bottom: 2px solid transparent; }
@@ -20,7 +26,7 @@
         .education-box { background-color: #E0E7FF; border-left: 4px solid #4F46E5; padding: 1rem; border-radius: 0.25rem; margin-top: 1rem; margin-bottom: 1rem; }
     </style>
 </head>
-<body class="bg-gray-100 text-gray-800" oncontextmenu="return false;">
+<body class="bg-gray-100 text-gray-800">
 
     <main-header></main-header>
 
@@ -46,9 +52,9 @@
                         <div>
                             <h4 class="text-xl font-semibold mb-2">Emergency Equipment Locations</h4>
                             <ul class="list-disc list-inside space-y-2">
-                                <li><strong>Fire Extinguishers:</strong> Located at [Specify Main Exit 1] and [Specify Bay 2].</li>
-                                <li><strong>First-Aid Kit:</strong> Located in [Specify Office/Break Room]. Report any use for immediate restocking.</li>
-                                <li><strong>Eyewash Station:</strong> Located at [Specify Wash Bay Sink].</li>
+                                <li><strong>Fire Extinguishers:</strong> Located at <span class="inline-block bg-amber-100 text-amber-900 border border-amber-300 px-1.5 py-0.5 rounded text-sm font-medium">Shop Manager: Specify Main Exit 1</span> and <span class="inline-block bg-amber-100 text-amber-900 border border-amber-300 px-1.5 py-0.5 rounded text-sm font-medium">Shop Manager: Specify Bay 2</span>.</li>
+                                <li><strong>First-Aid Kit:</strong> Located in <span class="inline-block bg-amber-100 text-amber-900 border border-amber-300 px-1.5 py-0.5 rounded text-sm font-medium">Shop Manager: Specify Office/Break Room</span>. Report any use for immediate restocking.</li>
+                                <li><strong>Eyewash Station:</strong> Located at <span class="inline-block bg-amber-100 text-amber-900 border border-amber-300 px-1.5 py-0.5 rounded text-sm font-medium">Shop Manager: Specify Wash Bay Sink</span>.</li>
                             </ul>
                         </div>
                     </div>
@@ -58,7 +64,7 @@
                     <h3 class="text-3xl font-semibold mb-3">Module 2: Chemical Safety - The Core Hazard</h3>
                     <div class="pro-tip">
                         <h4 class="font-bold">Reading the Safety Data Sheet (SDS)</h4>
-                        <p>Every chemical in this shop is required by law (OSHA) to have an SDS. This is your most important resource. If you have a question or an emergency, the SDS has the answer. The binder is located [Specify Location of SDS Binder].</p>
+                        <p>Every chemical in this shop is required by law (OSHA) to have an SDS. This is your most important resource. If you have a question or an emergency, the SDS has the answer. The binder is located <span class="inline-block bg-amber-100 text-amber-900 border border-amber-300 px-1.5 py-0.5 rounded text-sm font-medium">Shop Manager: Specify Location of SDS Binder</span>.</p>
                         <p class="mt-2"><strong>Key Sections to Know:</strong><br>
                         - <strong>Section 2:</strong> Hazard Identification (e.g., Flammable, Corrosive)<br>
                         - <strong>Section 4:</strong> First-Aid Measures (What to do for eye contact, ingestion, etc.)<br>
@@ -145,7 +151,7 @@
         </section>
     </main>
 
-    <main-footer><script src="navigation.js" defer></script></main-footer>
+    <main-footer></main-footer>
 
 </body>
 </html>

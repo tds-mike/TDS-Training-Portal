@@ -1,15 +1,14 @@
 /**
  * TDS Training Portal Module Navigation
  *
- * This script adds a sticky bottom navigation bar with a progress bar,
- * next/previous module buttons, and estimated completion time.
+ * Adds a sticky bottom navigation bar with:
+ * - Curriculum progress indicator
+ * - Previous / Next module links
+ * - One-click "Mark Complete" toggle (persisted via TDSProgress)
  */
 document.addEventListener('DOMContentLoaded', () => {
-    // --- PATH CORRECTION for Netlify Root Deployment ---
     const pathPrefix = '/';
-    // --- END PATH CORRECTION ---
 
-    // Define the module structure for both portals
     const portals = {
         technician: [
             { url: 'shop/shop_index.html', title: 'Technician Home' },
@@ -42,49 +41,77 @@ document.addEventListener('DOMContentLoaded', () => {
         ]
     };
 
-    // Use a hardcoded root path for reliability
-    const rootPath = '/TDS-Training-Portal/';
     const currentPath = window.location.pathname;
     let currentPortalModules = [];
 
-    // Determine which portal's module list to use
     if (currentPath.includes('/shop/')) {
         currentPortalModules = portals.technician;
     } else if (currentPath.includes('/sales/')) {
         currentPortalModules = portals.sales;
     }
 
-    if (currentPortalModules.length === 0) return; // Don't run on non-module pages
+    if (currentPortalModules.length === 0) return;
 
     const currentIndex = currentPortalModules.findIndex(module => currentPath.endsWith(module.url));
     if (currentIndex === -1) return;
 
+    const currentModule = currentPortalModules[currentIndex];
     const prevModule = currentIndex > 0 ? currentPortalModules[currentIndex - 1] : null;
     const nextModule = currentIndex < currentPortalModules.length - 1 ? currentPortalModules[currentIndex + 1] : null;
     const progressPercentage = ((currentIndex + 1) / currentPortalModules.length) * 100;
+    const isHomePage = currentIndex === 0;
 
     const navBar = document.createElement('div');
-    navBar.className = 'fixed bottom-0 left-0 w-full bg-gray-900 text-white p-3 shadow-lg z-50';
+    navBar.id = 'tds-module-nav';
+    navBar.className = 'no-print fixed bottom-0 left-0 w-full bg-gray-900 text-white px-4 py-3 shadow-lg z-40 border-t border-gray-800';
     navBar.innerHTML = `
         <div class="container mx-auto">
             <div class="w-full bg-gray-700 rounded-full h-1.5 mb-2">
-                <div class="bg-amber-400 h-1.5 rounded-full" style="width: ${progressPercentage}%"></div>
+                <div class="bg-amber-400 h-1.5 rounded-full transition-all duration-300" style="width: ${progressPercentage}%"></div>
             </div>
-            <div class="flex justify-between items-center text-sm">
-                <div class="w-1/3 text-left">
-                    ${prevModule ? `<a href="${pathPrefix}${prevModule.url}" class="hover:text-amber-400 transition-colors">&larr; Previous: ${prevModule.title}</a>` : ''}
+            <div class="flex justify-between items-center gap-2 text-xs sm:text-sm">
+                <div class="w-1/3 text-left truncate">
+                    ${prevModule ? `<a href="${pathPrefix}${prevModule.url}" class="hover:text-amber-400 transition-colors" title="Previous: ${prevModule.title}">&larr; <span class="hidden sm:inline">Previous: </span>${prevModule.title}</a>` : ''}
                 </div>
-                <div class="w-1/3 text-center text-gray-400">
-                    Module ${currentIndex + 1} of ${currentPortalModules.length}
+                <div class="w-1/3 flex items-center justify-center gap-2">
+                    <span class="text-gray-400 whitespace-nowrap hidden md:inline">Module ${currentIndex + 1} of ${currentPortalModules.length}</span>
+                    ${!isHomePage ? `<button type="button" id="tds-mark-complete-btn" class="px-3 py-1 rounded-full text-xs font-semibold transition-colors whitespace-nowrap bg-gray-700 hover:bg-gray-600 text-white">Mark Complete</button>` : `<span class="text-gray-400 whitespace-nowrap md:hidden">Module ${currentIndex + 1}/${currentPortalModules.length}</span>`}
                 </div>
-                <div class="w-1/3 text-right">
-                    ${nextModule ? `<a href="${pathPrefix}${nextModule.url}" class="hover:text-amber-400 transition-colors">Next: ${nextModule.title} &rarr;</a>` : ''}
+                <div class="w-1/3 text-right truncate">
+                    ${nextModule ? `<a href="${pathPrefix}${nextModule.url}" class="hover:text-amber-400 transition-colors" title="Next: ${nextModule.title}"><span class="hidden sm:inline">Next: </span>${nextModule.title} &rarr;</a>` : ''}
                 </div>
             </div>
         </div>
     `;
 
     document.body.appendChild(navBar);
+
+    function syncCompleteButton() {
+        const btn = document.getElementById('tds-mark-complete-btn');
+        if (!btn) return;
+        const done = window.TDSProgress ? window.TDSProgress.isModuleCompleted(currentModule.url) : false;
+        if (done) {
+            btn.className = 'px-3 py-1 rounded-full text-xs font-semibold transition-colors whitespace-nowrap bg-green-600 hover:bg-green-700 text-white';
+            btn.innerHTML = '&#10003; Completed';
+        } else {
+            btn.className = 'px-3 py-1 rounded-full text-xs font-semibold transition-colors whitespace-nowrap bg-gray-700 hover:bg-amber-500 hover:text-gray-900 text-white';
+            btn.textContent = 'Mark Complete';
+        }
+    }
+
+    const completeBtn = document.getElementById('tds-mark-complete-btn');
+    if (completeBtn) {
+        completeBtn.addEventListener('click', () => {
+            if (window.TDSProgress) {
+                window.TDSProgress.toggleModuleCompleted(currentModule.url);
+                syncCompleteButton();
+            }
+        });
+        // Sync once progress.js is ready
+        syncCompleteButton();
+        window.addEventListener('tds-progress-updated', syncCompleteButton);
+        setTimeout(syncCompleteButton, 250);
+    }
 
     const setPadding = () => {
         const slideOutMenu = document.getElementById('slide-out-menu');
@@ -95,8 +122,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // Set padding after the main header has had time to render
     setTimeout(setPadding, 100);
     window.addEventListener('resize', setPadding);
 });
-

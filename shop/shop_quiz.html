@@ -4,12 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TDS - Technician Knowledge Quiz</title>
-    <script src="../auth.js"></script>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96x96.png">
+    <link rel="shortcut icon" href="/icons/favicon.ico">
+    <meta name="theme-color" content="#111827">
+    <script src="/auth.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="../navigation.js" defer></script>
-    <script src="../footer.js" defer></script>
-    <script src="../module-navigation.js" defer></script>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/navigation.js" defer></script>
+    <script src="/footer.js" defer></script>
+    <script src="/module-navigation.js" defer></script>
     <style>
         body { font-family: 'Inter', sans-serif; }
         .quiz-option { transition: all 0.2s ease-in-out; }
@@ -20,13 +26,13 @@
         .quiz-option.selected { background-color: #60a5fa; border-color: #2563eb; }
     </style>
 </head>
-<body class="bg-gray-100 text-gray-800" oncontextmenu="return false;">
+<body class="bg-gray-100 text-gray-800">
 
     <main-header></main-header>
 
     <main class="container mx-auto px-6 py-12">
         <section id="quiz-content">
-            <h2 class="text-5xl font-bold mb-8 text-center text-blue-600">Technician Knowledge Quiz</h2>
+            <h2 class="no-print text-5xl font-bold mb-8 text-center text-blue-600">Technician Knowledge Quiz</h2>
             
             <!-- Quiz Category Selection -->
             <div id="category-selection" class="bg-white p-8 rounded-lg shadow-md">
@@ -55,6 +61,14 @@
                     <button data-category="PPF" class="quiz-category-btn text-left p-6 bg-indigo-50 hover:bg-indigo-100 rounded-lg border border-indigo-200">
                         <h3 class="font-bold text-xl text-indigo-700">PPF Installation</h3>
                         <p class="text-sm text-gray-600 mt-1">Test your skills in PPF prep and application.</p>
+                    </button>
+                    <button data-category="Ceramic Coatings" class="quiz-category-btn text-left p-6 bg-sky-50 hover:bg-sky-100 rounded-lg border border-sky-200">
+                        <h3 class="font-bold text-xl text-sky-700">Ceramic Coatings</h3>
+                        <p class="text-sm text-gray-600 mt-1">Test your mastery of prep, flashing, leveling, and curing.</p>
+                    </button>
+                    <button data-category="Vinyl Wrapping" class="quiz-category-btn text-left p-6 bg-teal-50 hover:bg-teal-100 rounded-lg border border-teal-200">
+                        <h3 class="font-bold text-xl text-teal-700">Vinyl Wrapping</h3>
+                        <p class="text-sm text-gray-600 mt-1">Test your knowledge of cast vinyl, glassing out, and post-heating.</p>
                     </button>
                     <button data-category="Final Exam" class="quiz-category-btn text-left p-6 bg-blue-500 hover:bg-blue-600 rounded-lg border border-blue-600 md:col-span-2 lg:col-span-3 text-center">
                         <h3 class="font-bold text-2xl text-white">Comprehensive Final Exam</h3>
@@ -88,7 +102,7 @@
             
             <!-- Results Container -->
             <div id="results-container" class="hidden">
-                 <div class="bg-white p-8 rounded-lg shadow-md text-center">
+                 <div class="no-print bg-white p-8 rounded-lg shadow-md text-center">
                     <h3 class="text-4xl font-bold">Quiz Complete!</h3>
                     <p class="text-2xl mt-4">You scored <span id="score" class="font-bold text-blue-600"></span> out of <span id="total-questions" class="font-bold"></span>.</p>
                     <div id="results-message" class="mt-4 text-lg"></div>
@@ -179,146 +193,42 @@
                     { q: "You see 'silvering' (tiny moisture pockets) under the film after installation. What should you do?", o: ["Immediately rip the film off", "Re-squeegee the area with firm pressure and know that most small spots will evaporate during curing", "Add more slip solution", "It's a permanent flaw"], a: "Re-squeegee the area with firm pressure and know that most small spots will evaporate during curing" },
                     { q: "What is the primary difference between a 'heat-activated' and 'instant' self-healing top coat?", o: ["One is glossy, one is matte", "Heat-activated requires sun or a heat gun to fix scratches, while instant self-heals at room temperature", "Instant self-healing is only for colored films", "There is no difference"], a: "Heat-activated requires sun or a heat gun to fix scratches, while instant self-heals at room temperature" },
                     { q: "A customer must not do what for the first week after a PPF installation?", o: ["Drive the car", "Park in the sun", "Use a high-pressure washer on the film's edges", "Look at the film too closely"], a: "Use a high-pressure washer on the film's edges" }
+                ],
+                "Ceramic Coatings": [
+                    { q: "What is the ideal bay temperature range for applying a ceramic coating?", o: ["40-55°F", "60-80°F (15-27°C)", "85-100°F", "Temperature does not matter"], a: "60-80°F (15-27°C)" },
+                    { q: "What is the mandatory final prep step immediately before applying a ceramic coating?", o: ["Apply a spray wax", "Wash with alkaline soap only", "Perform a meticulous wipe-down with CARPRO Eraser to remove all polishing oils", "Wet the panel lightly with distilled water"], a: "Perform a meticulous wipe-down with CARPRO Eraser to remove all polishing oils" },
+                    { q: "How large of a section should you work on at a time when applying a ceramic coating?", o: ["An entire side of the car", "A full hood at once", "Small, manageable 2'x2' sections", "One square inch at a time"], a: "Small, manageable 2'x2' sections" },
+                    { q: "Which application pattern ensures complete, even ceramic coating coverage?", o: ["Circular wax motions", "Single vertical passes only", "Cross-hatch pattern (up/down, then left/right)", "Random zig-zags"], a: "Cross-hatch pattern (up/down, then left/right)" },
+                    { q: "What is the purpose of the two-towel removal technique after a coating flashes?", o: ["Both towels apply more product", "Towel 1 (short-nap) levels the coating; Towel 2 (plush) performs the final streak-free buff", "Towel 1 dries water; Towel 2 adds wax", "To save time by using both hands at once"], a: "Towel 1 (short-nap) levels the coating; Towel 2 (plush) performs the final streak-free buff" },
+                    { q: "Which CARPRO coating is our top-tier nano-diamond infused coating for maximum scratch resistance?", o: ["CQUARTZ Lite", "CQUARTZ SiC", "DQUARTZ Professional", "CARPRO Release"], a: "DQUARTZ Professional" },
+                    { q: "What should you apply if a freshly coated vehicle MUST be delivered before completing a full 24-hour dry cure?", o: ["CARPRO Eraser", "CARPRO Release", "CARPRO IronX", "Standard carnauba paste wax"], a: "CARPRO Release" },
+                    { q: "How do you fix a ceramic coating high spot if you catch it within minutes of application?", o: ["Immediately sand it with 3000 grit", "Re-apply a small amount of coating to reactivate the solvents, then level and buff it off cleanly", "Spray glass cleaner on it", "Leave it alone until it cures"], a: "Re-apply a small amount of coating to reactivate the solvents, then level and buff it off cleanly" },
+                    { q: "How long must a newly coated vehicle stay dry in a safe curing area before exposure to water?", o: ["30 minutes", "2 hours", "At least 12-24 hours", "Only until it feels dry to the touch"], a: "At least 12-24 hours" },
+                    { q: "According to the handoff script, how long must the customer wait before washing their newly ceramic-coated vehicle?", o: ["24 hours", "3 days", "At least 7 days", "30 days"], a: "At least 7 days" }
+                ],
+                "Vinyl Wrapping": [
+                    { q: "Why does TDS exclusively use Cast vinyl films (3M, Avery, KPMF) instead of Calendered vinyl?", o: ["Cast film is cheaper", "Cast film has no memory and won't shrink back, peel, or crack over time", "Calendered film is only available in gloss", "Cast film does not require prep"], a: "Cast film has no memory and won't shrink back, peel, or crack over time" },
+                    { q: "What is the mandatory final surface cleaner used on panels, edges, and seams right before applying vinyl?", o: ["Window cleaner", "70% Isopropyl Alcohol (IPA)", "Soap and water", "Tire dressing"], a: "70% Isopropyl Alcohol (IPA)" },
+                    { q: "What does 'glassing out' the vinyl mean during installation?", o: ["Cleaning the windows first", "Creating even tension from your anchor point so the vinyl floats smoothly over the panel like a pane of glass", "Heating the vinyl until it melts glossy", "Applying ceramic coating over the vinyl"], a: "Creating even tension from your anchor point so the vinyl floats smoothly over the panel like a pane of glass" },
+                    { q: "At what angle should you hold a buffered squeegee while laying down vinyl?", o: ["90 degrees straight up", "45-degree angle with firm, overlapping strokes", "Flat parallel to the panel", "Angle does not matter"], a: "45-degree angle with firm, overlapping strokes" },
+                    { q: "What is the critical post-heating temperature range required for every edge and stretched area of a vinyl wrap?", o: ["100-120°F", "140-150°F", "180-200°F (82-93°C), verified with an IR thermometer", "300°F until the film smokes"], a: "180-200°F (82-93°C), verified with an IR thermometer" },
+                    { q: "Why is post-heating mandatory on edges and recessed/stretched areas?", o: ["To make the color darker", "It kills the film's memory and locks it into its new shape so it won't lift or peel", "To dry out soap underneath", "To make the vinyl easier to peel off later"], a: "It kills the film's memory and locks it into its new shape so it won't lift or peel" },
+                    { q: "How should you handle Adhesive Promoter (Primer 94) on a vinyl wrap?", o: ["Coat the entire vehicle with it", "Use it sparingly as a last resort on extreme recessed areas", "Mix it with IPA", "Use it on all flat hood panels"], a: "Use it sparingly as a last resort on extreme recessed areas" },
+                    { q: "What tool allows you to create clean, blade-free seams and edges without risking paint cuts?", o: ["A razor scraper", "3M Knifeless Tape", "A heat gun", "Wrap magnets"], a: "3M Knifeless Tape" },
+                    { q: "What is the correct technique to fix a wrinkle or bubble during vinyl application?", o: ["Slice it open with a blade immediately", "Squeegee harder until it flattens", "Gently lift the vinyl past the wrinkle, apply light heat to relax it, and re-apply with even tension", "Cover it with a patch of vinyl"], a: "Gently lift the vinyl past the wrinkle, apply light heat to relax it, and re-apply with even tension" },
+                    { q: "What are the key curing and washing instructions to share with a vinyl wrap customer at handoff?", o: ["Run it through a brush car wash immediately", "Keep out of rain for 48 hours if possible, do not wash for at least one week, and hand wash only thereafter", "Pressure wash the edges daily", "No curing time is needed"], a: "Keep out of rain for 48 hours if possible, do not wash for at least one week, and hand wash only thereafter" }
                 ]
             };
 
-            const categorySelection = document.getElementById('category-selection');
-            const quizContainer = document.getElementById('quiz-container');
-            const resultsContainer = document.getElementById('results-container');
-            
-            let currentQuestions = [];
-            let currentQuestionIndex = 0;
-            let score = 0;
-            let currentCategory = '';
-
-            document.querySelectorAll('.quiz-category-btn').forEach(button => {
-                button.addEventListener('click', () => {
-                    currentCategory = button.dataset.category;
-                    startQuiz(currentCategory);
-                });
-            });
-
-            function startQuiz(category) {
-                currentQuestionIndex = 0;
-                score = 0;
-                
-                if (category === 'Final Exam') {
-                    // Create a pool of all questions
-                    let all = [];
-                    for (const key in allQuestions) {
-                        all.push(...allQuestions[key]);
-                    }
-                    // Shuffle all and pick 25
-                    currentQuestions = all.sort(() => 0.5 - Math.random()).slice(0, 25);
-                } else {
-                    currentQuestions = [...allQuestions[category]].sort(() => 0.5 - Math.random());
-                }
-
-                categorySelection.classList.add('hidden');
-                resultsContainer.classList.add('hidden');
-                quizContainer.classList.remove('hidden');
-                
-                document.getElementById('quiz-title').textContent = category;
-                displayQuestion();
-            }
-
-            function displayQuestion() {
-                const question = currentQuestions[currentQuestionIndex];
-                document.getElementById('question-text').textContent = question.q;
-                
-                const optionsContainer = document.getElementById('options-container');
-                optionsContainer.innerHTML = '';
-                
-                // Shuffle options
-                const shuffledOptions = [...question.o].sort(() => 0.5 - Math.random());
-                
-                shuffledOptions.forEach(option => {
-                    const button = document.createElement('button');
-                    button.textContent = option;
-                    button.classList.add('quiz-option', 'w-full', 'text-left', 'p-4', 'bg-white', 'border', 'rounded-lg');
-                    button.addEventListener('click', selectAnswer);
-                    optionsContainer.appendChild(button);
-                });
-                
-                updateProgress();
-                document.getElementById('next-question-btn').classList.add('hidden');
-                document.getElementById('feedback-text').textContent = '';
-            }
-
-            function selectAnswer(e) {
-                const selectedButton = e.target;
-                const selectedAnswer = selectedButton.textContent;
-                const correctAnswer = currentQuestions[currentQuestionIndex].a;
-                
-                const feedbackText = document.getElementById('feedback-text');
-
-                if (selectedAnswer === correctAnswer) {
-                    score++;
-                    selectedButton.classList.add('correct');
-                    feedbackText.textContent = "Correct!";
-                    feedbackText.style.color = '#16a34a';
-                } else {
-                    selectedButton.classList.add('incorrect');
-                     feedbackText.textContent = `Incorrect. The correct answer is: ${correctAnswer}`;
-                     feedbackText.style.color = '#dc2626';
-                }
-                
-                document.querySelectorAll('.quiz-option').forEach(button => {
-                    button.disabled = true; // Disable all options
-                    if (button.textContent === correctAnswer) {
-                       if(!button.classList.contains('correct')) button.classList.add('correct');
-                    }
-                });
-
-                document.getElementById('next-question-btn').classList.remove('hidden');
-            }
-            
-            function updateProgress() {
-                const progress = ((currentQuestionIndex + 1) / currentQuestions.length) * 100;
-                document.getElementById('quiz-progress-bar').style.width = `${progress}%`;
-                document.getElementById('quiz-progress-text').textContent = `Question ${currentQuestionIndex + 1} of ${currentQuestions.length}`;
-            }
-
-            document.getElementById('next-question-btn').addEventListener('click', () => {
-                currentQuestionIndex++;
-                if (currentQuestionIndex < currentQuestions.length) {
-                    displayQuestion();
-                } else {
-                    showResults();
-                }
-            });
-
-            function showResults() {
-                quizContainer.classList.add('hidden');
-                resultsContainer.classList.remove('hidden');
-                
-                document.getElementById('score').textContent = score;
-                document.getElementById('total-questions').textContent = currentQuestions.length;
-                
-                const percentage = Math.round((score / currentQuestions.length) * 100);
-                const resultsMessage = document.getElementById('results-message');
-                if (percentage >= 90) {
-                    resultsMessage.textContent = "Excellent work! You've mastered this subject.";
-                    resultsMessage.style.color = '#16a34a';
-                } else if (percentage >= 70) {
-                    resultsMessage.textContent = "Good job! A little more review and you'll be an expert.";
-                     resultsMessage.style.color = '#ca8a04';
-                } else {
-                    resultsMessage.textContent = "Good effort. Review the training materials and try this quiz again.";
-                     resultsMessage.style.color = '#dc2626';
-                }
-            }
-
-            document.getElementById('retake-quiz-btn').addEventListener('click', () => {
-                startQuiz(currentCategory);
-            });
-            
-            document.getElementById('back-to-categories-btn').addEventListener('click', () => {
-                resultsContainer.classList.add('hidden');
-                categorySelection.classList.remove('hidden');
+            window.initTDSQuiz({
+                portal: 'shop',
+                portalLabel: 'Shop Technician Portal',
+                accentClass: 'bg-blue-600 hover:bg-blue-700 text-white',
+                allQuestions
             });
         });
     </script>
+    <script src="/quiz-engine.js"></script>
 </body>
 </html>
 

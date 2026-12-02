@@ -1,0 +1,177 @@
+/**
+ * TDS Training Portal - Shared Stylesheet
+ * Consolidates common component styles, print rules, checklist interactivity,
+ * search modal polish, and accessibility defaults across all pages.
+ */
+
+:root {
+    --tds-amber: #F59E0B;
+    --tds-amber-light: #FBBF24;
+    --tds-dark: #111827;
+    --tds-slate: #1F2937;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Shared Content Callouts */
+.section-title {
+    border-bottom-width: 2px;
+    padding-bottom: 0.5rem;
+}
+
+.pro-tip {
+    background-color: #FEF3C7;
+    border-left: 4px solid #F59E0B;
+    padding: 1.125rem 1.25rem;
+    border-radius: 0.375rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.education-box {
+    background-color: #E0E7FF;
+    border-left: 4px solid #4F46E5;
+    padding: 1.125rem 1.25rem;
+    border-radius: 0.375rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.danger-box {
+    background-color: #FEE2E2;
+    border-left: 4px solid #EF4444;
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.375rem;
+}
+
+.card-link {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    position: relative;
+}
+
+.card-link:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Interactive Checklists */
+.checklist-item.interactive-item {
+    cursor: pointer;
+    user-select: none;
+    padding: 0.5rem 0.5rem;
+    border-radius: 0.375rem;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.checklist-item.interactive-item:hover {
+    background-color: #F9FAFB;
+}
+
+.checklist-item.interactive-item.is-checked {
+    background-color: #F0FDF4;
+}
+
+.checklist-item.interactive-item.is-checked span {
+    text-decoration: line-through;
+    color: #6B7280;
+}
+
+.checklist-item.interactive-item.is-checked .checklist-box {
+    background-color: #16A34A;
+    border-color: #15803D;
+    position: relative;
+}
+
+.checklist-item.interactive-item.is-checked .checklist-box::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 6px;
+    height: 11px;
+    border: solid #FFFFFF;
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+}
+
+/* Script Copy Button */
+.tds-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 0.375rem;
+    background-color: #1F2937;
+    color: #FFFFFF;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.tds-copy-btn:hover {
+    background-color: #374151;
+}
+
+.tds-copy-btn.copied {
+    background-color: #16A34A;
+}
+
+/* Module completion badge on portal index cards */
+.tds-completed-badge {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background-color: #DCFCE7;
+    color: #166534;
+    border: 1px solid #86EFAC;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 9999px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+/* Focus Accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--tds-amber);
+    outline-offset: 2px;
+}
+
+/* Print Optimization */
+@media print {
+    .no-print,
+    main-header,
+    main-footer,
+    #tds-module-nav,
+    #scrollTopBtn,
+    .tds-copy-btn {
+        display: none !important;
+    }
+
+    body {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .checklist-item.interactive-item {
+        background-color: transparent !important;
+    }
+}

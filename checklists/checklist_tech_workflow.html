@@ -4,8 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TDS - Technician Workflow Checklist</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96x96.png">
+    <link rel="shortcut icon" href="/icons/favicon.ico">
+    <meta name="theme-color" content="#111827">
+    <script src="/auth.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
     <style>
         body { 
             font-family: 'Inter', sans-serif; 
@@ -32,7 +39,7 @@
 <body class="p-8">
     <div id="checklist-content">
         <div class="flex justify-between items-center border-b-2 border-black pb-4 mb-6">
-            <img src="tds-white-w-outline-blk-small.png" alt="TDS Logo" class="h-12">
+            <img src="/tds-white-w-outline-blk-small.png" alt="TDS Logo" class="h-12">
             <h3 class="text-3xl font-bold">Technician Workflow Checklist</h3>
         </div>
         <div class="grid grid-cols-3 gap-4 text-sm mb-6">
@@ -46,7 +53,7 @@
                 <h4 class="text-xl font-bold mb-2">Phase 1: Job Start & Pre-Work Review</h4>
                 <div class="checklist-item"><div class="checklist-box"></div><span>Locate job in Urable.</span></div>
                 <div class="checklist-item"><div class="checklist-box"></div><span>Review all sales notes & customer concerns.</span></div>
-                <div class="checklist-item"><div class="checklist-box"></div><span>**CRITICAL:** Confirm all approval documents are SIGNED.</span></div>
+                <div class="checklist-item"><div class="checklist-box"></div><span><strong>CRITICAL:</strong> Confirm all approval documents are SIGNED.</span></div>
                 <div class="checklist-item"><div class="checklist-box"></div><span>Review sales inspection photos for pre-existing damage.</span></div>
                 <div class="checklist-item"><div class="checklist-box"></div><span>Perform personal walk-around; report any new damage to manager.</span></div>
                 <div class="checklist-item"><div class="checklist-box"></div><span>Prepare service cart with all necessary tools & chemicals.</span></div>
@@ -56,8 +63,8 @@
                 <h4 class="text-xl font-bold mb-2">Phase 2: In-Progress Documentation & Quality</h4>
                 <div class="checklist-item"><div class="checklist-box"></div><span>Complete Urable line item checklists as work progresses.</span></div>
                 <div class="checklist-item"><div class="checklist-box"></div><span>Take & upload compelling 50/50 and Before/After photos to "Technician Photos".</span></div>
-                <div class="checklist-item"><div class="checklist-box"></div><span>**Upsell:** Document any discovered issues with photos & detailed notes.</span></div>
-                <div class="checklist-item"><div class="checklist-box"></div><span>**Upsell:** Notify sales team of documented findings.</span></div>
+                <div class="checklist-item"><div class="checklist-box"></div><span><strong>Upsell:</strong> Document any discovered issues with photos & detailed notes.</span></div>
+                <div class="checklist-item"><div class="checklist-box"></div><span><strong>Upsell:</strong> Notify sales team of documented findings.</span></div>
             </div>
              <div>
                 <h4 class="text-xl font-bold mb-2">Phase 3: Job Completion & Final Finishing</h4>
@@ -81,10 +88,7 @@
             </div>
         </div>
     </div>
-    <script>
-        window.onload = function() {
-            window.print();
-        }
-    </script>
+    
+    <script src="/checklist.js" defer></script>
 </body>
 </html>

@@ -4,13 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TDS - Selling Detailing Services</title>
-    <script src="../auth.js"></script>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96x96.png">
+    <link rel="shortcut icon" href="/icons/favicon.ico">
+    <meta name="theme-color" content="#111827">
+    <script src="/auth.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="../navigation.js" defer></script>
-    <script src="../footer.js" defer></script>
-    <script src="../module-navigation.js" defer></script>
+    <script src="/navigation.js" defer></script>
+    <script src="/footer.js" defer></script>
+    <script src="/module-navigation.js" defer></script>
     <style>
         body { font-family: 'Inter', sans-serif; }
         .section-title { border-bottom-width: 2px; padding-bottom: 0.5rem; }
@@ -120,7 +126,7 @@
         <section id="demo" class="bg-white p-6 rounded-lg shadow-md mb-8">
             <h2 class="text-2xl font-bold text-gray-900 mb-4 section-title">3. The Power of the "50/50" Showcase</h2>
             <p class="mb-4">The most powerful sales tool for detailing is a dramatic before-and-after photo. The "50/50" shot, showing a cleaned area next to a dirty one, is instantly understandable and highly effective.</p>
-            <img src="https://placehold.co/800x400/cccccc/ffffff?text=50/50+Interior+Seat+Cleaning" alt="50/50 Showcase" class="rounded-lg my-4">
+            <img src="https://placehold.co/800x400/cccccc/ffffff?text=50/50+Interior+Seat+Cleaning" alt="50/50 Showcase" class="rounded-lg my-4" loading="lazy">
             <div class="pro-tip">
                 <p class="font-bold">Build Your Portfolio:</p>
                 <p>Keep a readily accessible folder of your best before-and-after shots on a tablet or phone. Showing a potential customer a photo of a car that looks just like theirs is incredibly persuasive.</p>
@@ -228,13 +234,13 @@
             <h2 class="text-2xl font-bold text-gray-900 mb-4 section-title">7. Overcoming Common Concerns</h2>
              <div class="space-y-4 mt-4">
                 <details class="bg-gray-50 p-3 rounded">
-                    <summary class="font-semibold">Concern: "Why does it cost so much? I can get my car 'detailed' down the street for $50."</p>
+                    <summary class="font-semibold">Concern: "Why does it cost so much? I can get my car 'detailed' down the street for $50."</summary>
                     <div class="mt-2">
                         <p><strong>Response:</strong> "That's a fair question. The difference is in the time and the process. A quick wash and vacuum takes about 30 minutes. Our full interior detail can take 4 to 6 hours because we're not just wiping surfaces; we're deep cleaning every single component with specialized tools to restore the vehicle to like-new condition."</p>
                     </div>
                 </details>
                 <details class="bg-gray-50 p-3 rounded">
-                    <summary class="font-semibold">Question: "Can you get *every* stain out?"</summary>
+                    <summary class="font-semibold">Question: "Can you get <em>every</em> stain out?"</summary>
                     <div class="mt-2">
                         <p><strong>Response:</strong> "We have a very high success rate and can usually achieve a dramatic improvement. However, some stains, especially older ones or those from dyes, can permanently set in the fabric. We always do our best, and we'll be able to give you a more specific expectation when we see the vehicle in person."</p>
                     </div>
