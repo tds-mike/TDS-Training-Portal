@@ -248,14 +248,22 @@ window.initTDSQuiz = function initTDSQuiz({ portal, portalLabel, accentClass, al
 
         const certHtml = `
             <div class="bg-white p-6 sm:p-8 rounded-lg shadow-md border-2 border-gray-800" id="tds-certificate-card">
-                <div class="no-print flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6 border-b border-gray-200">
-                    <div class="flex-1">
-                        <label for="tds-trainee-name" class="block text-sm font-bold text-gray-700 mb-1">Trainee Full Name (for Certificate / Manager Verification)</label>
-                        <input type="text" id="tds-trainee-name" value="${escapeHtml(savedName)}" placeholder="Enter your full name..." class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-500">
+                <div class="no-print pb-6 mb-6 border-b border-gray-200">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                        <div class="flex-1">
+                            <label for="tds-trainee-name" class="block text-sm font-bold text-gray-700 mb-1">Trainee Full Name (required to submit to Shop Manager or print certificate)</label>
+                            <input type="text" id="tds-trainee-name" value="${escapeHtml(savedName)}" placeholder="Enter your full name..." class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="tds-submit-quiz-btn" class="bg-green-600 hover:bg-green-700 text-white font-bold px-5 py-2.5 rounded-lg text-sm whitespace-nowrap shadow-sm transition-colors">
+                                Submit Results to Manager
+                            </button>
+                            <button type="button" id="tds-print-cert-btn" class="${accentClass} font-bold px-5 py-2.5 rounded-lg text-sm whitespace-nowrap shadow-sm transition-colors">
+                                Print / Save Certificate
+                            </button>
+                        </div>
                     </div>
-                    <button type="button" id="tds-print-cert-btn" class="${accentClass} font-bold px-5 py-2.5 rounded-lg text-sm whitespace-nowrap shadow-sm">
-                        Print / Save Certificate
-                    </button>
+                    <p id="tds-quiz-submit-status" class="text-sm font-medium mt-3 hidden" role="status"></p>
                 </div>
 
                 <div class="text-center py-4">
@@ -285,10 +293,62 @@ window.initTDSQuiz = function initTDSQuiz({ portal, portalLabel, accentClass, al
 
         const nameInput = document.getElementById('tds-trainee-name');
         const nameDisplay = document.getElementById('tds-cert-name-display');
+        const submitBtn = document.getElementById('tds-submit-quiz-btn');
+        const submitStatus = document.getElementById('tds-quiz-submit-status');
+
         nameInput.addEventListener('input', () => {
             const val = nameInput.value.trim();
             localStorage.setItem('tds_trainee_name', val);
             nameDisplay.textContent = val || '__________________________';
+        });
+
+        submitBtn.addEventListener('click', async () => {
+            const traineeName = nameInput.value.trim();
+            if (!traineeName) {
+                submitStatus.textContent = 'Please enter your full name above before submitting.';
+                submitStatus.className = 'text-sm font-medium mt-3 text-red-600';
+                nameInput.focus();
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            submitStatus.classList.add('hidden');
+
+            const missedSummary = missedQuestions.length > 0
+                ? missedQuestions.map((m, i) => `${i + 1}. ${m.q} (Answered: ${m.chosen} | Correct: ${m.correct})`).join('\n')
+                : 'None — 100% score!';
+
+            const payload = new URLSearchParams({
+                'form-name': 'quiz-results',
+                'bot-field': '',
+                'trainee_name': traineeName,
+                'portal': portalLabel,
+                'category': currentCategory,
+                'score': `${score} / ${total}`,
+                'percentage': `${percentage}%`,
+                'status': statusLabel,
+                'completed_at': nowStr,
+                'missed_questions': missedSummary
+            });
+
+            try {
+                const res = await fetch('/__forms.html', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: payload.toString()
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                submitBtn.textContent = '✓ Submitted';
+                submitBtn.className = 'bg-green-700 text-white font-bold px-5 py-2.5 rounded-lg text-sm whitespace-nowrap opacity-90 cursor-default';
+                submitStatus.textContent = `✓ Results for ${traineeName} (${score}/${total} — ${percentage}%) have been sent to management!`;
+                submitStatus.className = 'text-sm font-semibold mt-3 text-green-700';
+            } catch (_) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Results to Manager';
+                submitStatus.textContent = 'Could not submit online right now (offline or local preview). You can still click "Print / Save Certificate" to share your score.';
+                submitStatus.className = 'text-sm font-medium mt-3 text-amber-700';
+            }
         });
 
         document.getElementById('tds-print-cert-btn').addEventListener('click', () => {

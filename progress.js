@@ -200,6 +200,103 @@
         });
 
         updatePathwayBar();
+
+        // Inject Netlify Form: Request Manager Certification Sign-Off at bottom of pathway page
+        if (main && !document.getElementById('tds-pathway-signoff-card')) {
+            const pathwayTitle = (document.title || 'Technician Pathway').replace(/^TDS\s*[-–]\s*/, '').trim();
+            const savedName = localStorage.getItem('tds_trainee_name') || '';
+            const card = document.createElement('section');
+            card.id = 'tds-pathway-signoff-card';
+            card.className = 'no-print mt-12 bg-white border border-gray-200 rounded-xl shadow-md p-6 sm:p-8';
+            card.innerHTML = `
+                <h3 class="text-2xl font-bold text-gray-900 mb-2">Request Manager Certification Sign-Off</h3>
+                <p class="text-sm text-gray-600 mb-5">Finished your tasks for <strong>${pathwayTitle}</strong> (or ready for a weekly hands-on check)? Submit your progress to the Shop Manager for sign-off.</p>
+                <form id="tds-pathway-signoff-form" class="space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="tds-signoff-name" class="block text-sm font-semibold text-gray-700 mb-1">Your Full Name *</label>
+                            <input type="text" id="tds-signoff-name" required value="${savedName.replace(/"/g, '&quot;')}" placeholder="Enter your full name..." class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Current Pathway Progress</label>
+                            <input type="text" id="tds-signoff-progress-preview" readonly class="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-600">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="tds-signoff-notes" class="block text-sm font-semibold text-gray-700 mb-1">Notes / Ready for Hands-On Review</label>
+                        <textarea id="tds-signoff-notes" rows="3" placeholder="Example: Completed Week 1-2 tasks and ready for test panel inspection..." class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-500"></textarea>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <button type="submit" id="tds-signoff-submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-2.5 rounded-lg text-sm transition-colors">
+                            Submit Sign-Off Request
+                        </button>
+                        <p id="tds-signoff-status" class="text-sm font-medium hidden" role="status"></p>
+                    </div>
+                </form>
+            `;
+            main.appendChild(card);
+
+            const previewInput = document.getElementById('tds-signoff-progress-preview');
+            const syncPreview = () => {
+                const done = checkboxes.filter(c => c.checked).length;
+                const pct = Math.round((done / checkboxes.length) * 100);
+                if (previewInput) previewInput.value = `${done} / ${checkboxes.length} tasks (${pct}%)`;
+            };
+            syncPreview();
+            checkboxes.forEach(cb => cb.addEventListener('change', syncPreview));
+            bar.querySelector('#tds-pathway-reset').addEventListener('click', () => setTimeout(syncPreview, 0));
+
+            const signoffForm = document.getElementById('tds-pathway-signoff-form');
+            const signoffName = document.getElementById('tds-signoff-name');
+            const signoffNotes = document.getElementById('tds-signoff-notes');
+            const signoffBtn = document.getElementById('tds-signoff-submit');
+            const signoffStatus = document.getElementById('tds-signoff-status');
+
+            signoffName.addEventListener('input', () => {
+                localStorage.setItem('tds_trainee_name', signoffName.value.trim());
+            });
+
+            signoffForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = signoffName.value.trim();
+                if (!name) return;
+
+                signoffBtn.disabled = true;
+                signoffBtn.textContent = 'Submitting...';
+                signoffStatus.classList.add('hidden');
+
+                const done = checkboxes.filter(c => c.checked).length;
+                const pct = Math.round((done / checkboxes.length) * 100);
+
+                const payload = new URLSearchParams({
+                    'form-name': 'training-signoff',
+                    'bot-field': '',
+                    'trainee_name': name,
+                    'pathway': pathwayTitle,
+                    'tasks_completed': `${done} / ${checkboxes.length} (${pct}%)`,
+                    'submitted_at': new Date().toLocaleString(),
+                    'notes': signoffNotes.value.trim() || 'Ready for Shop Manager certification review.'
+                });
+
+                try {
+                    const res = await fetch('/__forms.html', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: payload.toString()
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    signoffStatus.textContent = '✓ Sign-off request sent to the Shop Manager!';
+                    signoffStatus.className = 'text-sm font-semibold text-green-700';
+                    signoffNotes.value = '';
+                } catch (_) {
+                    signoffStatus.textContent = 'Could not submit right now. Please check your connection and try again.';
+                    signoffStatus.className = 'text-sm font-medium text-red-600';
+                } finally {
+                    signoffBtn.disabled = false;
+                    signoffBtn.textContent = 'Submit Sign-Off Request';
+                }
+            });
+        }
     }
 
     function renderPortalDashboard() {

@@ -3,7 +3,7 @@
  * Version 2.0 - Network-First for HTML/JS/CSS so pushed updates reach staff immediately,
  * with offline cache fallback and resilient install.
  */
-const CACHE_NAME = 'tds-portal-cache-v2';
+const CACHE_NAME = 'tds-portal-cache-v3';
 
 // Same-origin core app shell files only (never fail SW install due to third-party CDN hiccups)
 const CORE_SHELL_URLS = [

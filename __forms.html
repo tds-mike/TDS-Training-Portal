@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <title>TDS Portal Forms Registry</title>
+</head>
+<body>
+    <!-- Static form definitions parsed by Netlify Forms at deploy time -->
+
+    <!-- 1. Quiz Completion Results -->
+    <form name="quiz-results" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+        <input type="hidden" name="form-name" value="quiz-results" />
+        <input type="hidden" name="subject" value="TDS Quiz Result submitted (%{submissionId})" />
+        <input type="text" name="bot-field" />
+        <input type="text" name="trainee_name" />
+        <input type="text" name="portal" />
+        <input type="text" name="category" />
+        <input type="text" name="score" />
+        <input type="text" name="percentage" />
+        <input type="text" name="status" />
+        <input type="text" name="completed_at" />
+        <textarea name="missed_questions"></textarea>
+    </form>
+
+    <!-- 2. Technician Pathway Certification Sign-Off Request -->
+    <form name="training-signoff" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+        <input type="hidden" name="form-name" value="training-signoff" />
+        <input type="hidden" name="subject" value="TDS Pathway Sign-Off Request (%{submissionId})" />
+        <input type="text" name="bot-field" />
+        <input type="text" name="trainee_name" />
+        <input type="text" name="pathway" />
+        <input type="text" name="tasks_completed" />
+        <input type="text" name="submitted_at" />
+        <textarea name="notes"></textarea>
+    </form>
+
+    <!-- 3. Training Question / SOP Update Request -->
+    <form name="portal-feedback" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+        <input type="hidden" name="form-name" value="portal-feedback" />
+        <input type="hidden" name="subject" value="TDS Portal Question or Feedback (%{submissionId})" />
+        <input type="text" name="bot-field" />
+        <input type="text" name="staff_name" />
+        <input type="text" name="request_type" />
+        <input type="text" name="page_title" />
+        <input type="text" name="page_url" />
+        <textarea name="details"></textarea>
+    </form>
+</body>
+</html>
